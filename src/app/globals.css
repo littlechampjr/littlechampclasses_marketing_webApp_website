@@ -1,7 +1,7 @@
-/* Layer order: Ant Design global resets (e.g. `a { color, background }`) must stay below
-   Tailwind `@layer utilities` or they override `bg-primary` / `text-primary-foreground` on
-   `next/link`. `StyleProvider` in Providers.tsx wraps antd styles in `@layer antd`. */
-@layer antd, theme, base, components, utilities;
+/* Layer order: Ant Design sits above Tailwind's reset (`base`), which would otherwise strip the
+   background, border and padding from every antd button and input, and below `utilities`, so
+   classes like `bg-primary` still win. `StyleProvider` in Providers.tsx puts antd in `@layer antd`. */
+@layer theme, base, antd, components, utilities;
 
 @import "tailwindcss";
 

@@ -389,7 +389,7 @@ function LearnerClassCard({ session, mode }: { session: ApiLearnerClassSession; 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {whenBadge}
-            <span className="inline-flex items-center rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold">
+            <span className="inline-flex items-center rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700">
               {session.subject}
             </span>
           </div>

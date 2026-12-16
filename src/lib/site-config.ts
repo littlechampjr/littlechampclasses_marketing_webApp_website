@@ -1,11 +1,11 @@
 export const site = {
   name: "Little Champ Junior",
   brandLine: "Online • IIT Mentors",
-  domain: "littlechampclasses.com",
+  domain: "www.littlechampjunior.com",
   tagline: "The Ultimate Playground for Active Brains",
   description:
     "Live, interactive classes from 1st–8th school readiness, maths, English, Science and hands-on activities led by caring IITians and NITians.",
-  playfulLittleChampLogoVersion: 2,
+  playfulLittleChampLogoVersion: 3,
   heroBannerSrc: "/hero-banner.svg",
   /** Home hero circle — full-bleed illustration inside rings. */
   heroCircleImageSrc:
@@ -55,7 +55,7 @@ export const footerNav: { title: string; links: FooterOrActionLink[] }[] = [
     title: "Company",
     links: [
       { label: "Home", href: "/" },
-      { label: "Contact", href: `mailto:${site.contactEmail}` },
+      { label: "Contact", href: "/contact" },
       { label: "Share Feedback", href: "/feedback" },
     ],
   },

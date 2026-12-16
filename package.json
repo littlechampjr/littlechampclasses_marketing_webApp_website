@@ -13,6 +13,7 @@
     "antd": "^6.3.6",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^12.38.0",
+    "livekit-client": "^2.26.3",
     "next": "16.2.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",

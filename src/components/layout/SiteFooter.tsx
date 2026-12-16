@@ -19,7 +19,7 @@ export function SiteFooter() {
             <p className="font-display text-xl font-extrabold text-foreground">{site.name}</p>
             <p className="mt-2 max-w-sm text-base leading-relaxed text-muted">{site.tagline}</p>
             <p className="mt-4 text-base text-muted">
-              Contact us at <code className="rounded bg-surface-subtle px-1"><strong>9453503369</strong></code>
+              Contact us at <code className="rounded bg-surface-subtle px-1"><strong>{site.counsellorPhoneNational10}</strong></code>
             </p>
           </div>
           {footerNav.map((group) => (
