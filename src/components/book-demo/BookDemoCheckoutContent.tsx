@@ -278,8 +278,8 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
   const thumb = course.thumbnailUrl?.trim() || "/courses/thumb-stories.svg";
 
   return (
-    <div className="flex min-h-[420px] flex-col bg-card text-foreground md:flex-row">
-      <div className="relative min-h-[200px] flex-1 md:min-h-[480px] md:max-w-[46%]">
+    <div className="flex min-h-[380px] flex-col bg-card text-foreground md:flex-row">
+      <div className="relative min-h-[180px] flex-1 md:min-h-[400px] md:max-w-[44%]">
         <Image
           src={thumb}
           alt=""
@@ -303,19 +303,19 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col gap-6 p-6 sm:p-8">
+      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             {step === "form" ? (
               <>
-                <h2 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
+                <h2 className="font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
                   {heading || programTitle}
                 </h2>
                 {batch ? <p className="mt-1 text-sm text-muted">{courseDurationLine}</p> : null}
               </>
             ) : (
               <>
-                <h2 className="font-display text-xl font-extrabold text-foreground sm:text-2xl">OTP Verification</h2>
+                <h2 className="font-display text-lg font-extrabold text-foreground sm:text-xl">OTP Verification</h2>
                 <p className="mt-1 text-sm text-muted">Enter the code sent to +91 {phoneNational}</p>
               </>
             )}
@@ -412,7 +412,7 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
               type="button"
               disabled={busy || !batch}
               onClick={() => void (isLoggedIn ? handleBookDemoAsUser() : handleSendOtp())}
-              className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-95 disabled:opacity-50"
+              className="flex min-h-11 w-full items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-95 disabled:opacity-50"
             >
               Book Demo
             </button>
@@ -457,7 +457,7 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
               type="button"
               disabled={busy}
               onClick={() => void handleBookSeat()}
-              className="flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-95 disabled:opacity-50"
+              className="flex min-h-11 w-full items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-95 disabled:opacity-50"
             >
               Book Seat Now
             </button>

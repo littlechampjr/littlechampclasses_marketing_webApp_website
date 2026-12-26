@@ -40,9 +40,9 @@ function linesFor(c: ApiCourse): string[] {
 export function ProgramPickerStep({ courses, selectedCourseId, onSelect, loading }: Props) {
   if (loading) {
     return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="h-64 animate-pulse rounded-2xl bg-surface-subtle ring-1 ring-border-soft" />
+          <div key={i} className="h-56 animate-pulse rounded-2xl bg-surface-subtle ring-1 ring-border-soft" />
         ))}
       </div>
     );
@@ -55,7 +55,7 @@ export function ProgramPickerStep({ courses, selectedCourseId, onSelect, loading
   }
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
       {courses.map((c) => {
         const selected = c.id === selectedCourseId;
         const thumb = c.thumbnailUrl?.trim() || "/courses/thumb-stories.svg";
@@ -76,7 +76,7 @@ export function ProgramPickerStep({ courses, selectedCourseId, onSelect, loading
                   : "hover:border-primary/40",
               )}
             >
-              <div className="relative aspect-[4/3] bg-surface-subtle">
+              <div className="relative aspect-[16/10] bg-surface-subtle">
                 <Image
                   src={thumb}
                   alt=""
@@ -93,14 +93,14 @@ export function ProgramPickerStep({ courses, selectedCourseId, onSelect, loading
                   </span>
                 ) : null}
               </div>
-              <div className="flex flex-1 flex-col p-4 text-left">
-                <h3 className="font-display text-lg font-extrabold text-foreground">{title}</h3>
-                <p className="mt-2 line-clamp-2 text-left text-xs leading-relaxed text-muted">{c.description}</p>
-                <ul className="mt-3 flex flex-1 flex-col gap-1.5 text-left">
-                  {lineItems.slice(0, 3).map((line, i) => (
+              <div className="flex flex-1 flex-col p-3.5 text-left">
+                <h3 className="font-display text-base font-extrabold text-foreground">{title}</h3>
+                <p className="mt-1 line-clamp-2 text-left text-xs leading-relaxed text-muted">{c.description}</p>
+                <ul className="mt-2.5 flex flex-1 flex-col gap-1.5 text-left">
+                  {lineItems.slice(0, 2).map((line, i) => (
                     <li key={i} className="flex gap-2 text-left text-xs text-foreground/90">
                       <span
-                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm ${BULLET_BG[i % 4]}`}
+                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs ${BULLET_BG[i % 4]}`}
                         aria-hidden
                       >
                         {BULLET_ICONS[i % 4]}

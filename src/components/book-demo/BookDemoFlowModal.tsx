@@ -67,7 +67,7 @@ export function BookDemoFlowModal() {
       open={isOpen}
       onCancel={close}
       footer={null}
-      width={1024}
+      width={step === 1 ? 860 : 820}
       destroyOnHidden
       centered
       classNames={{ body: "!p-0" }}
@@ -75,7 +75,7 @@ export function BookDemoFlowModal() {
     >
       <div className="bg-card text-foreground">
         {step1Active && (
-          <div className="border-b border-border-soft px-5 py-4 sm:px-8 sm:py-5">
+          <div className="border-b border-border-soft px-5 py-3 sm:px-6 sm:py-4">
             <div className="mx-auto flex max-w-lg items-stretch justify-between gap-2">
               <div className="flex flex-1 items-center gap-0">
                 <StepDot n={1} label="Select goal" active done={false} />
@@ -83,26 +83,26 @@ export function BookDemoFlowModal() {
                 <StepDot n={2} label="Book or notify" active={false} done={false} />
               </div>
             </div>
-            <h2 className="mt-6 text-center font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
+            <h2 className="mt-4 text-center font-display text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
               Pick a learning program for your child
             </h2>
           </div>
         )}
 
         {step1Active && (
-          <div className="px-4 py-5 sm:px-6 sm:py-6">
+          <div className="px-4 py-4 sm:px-5 sm:py-5">
             <ProgramPickerStep
               courses={courses}
               selectedCourseId={selectedCourseId}
               onSelect={setSelectedCourseId}
               loading={coursesLoading}
             />
-            <div className="mt-8 flex justify-center">
+            <div className="mt-5 flex justify-center">
               <button
                 type="button"
                 onClick={() => goNextFromStep1()}
                 disabled={!selectedCourseId}
-                className="min-h-12 w-full max-w-sm rounded-2xl bg-primary px-8 text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-95 disabled:opacity-40"
+                className="min-h-11 w-full max-w-xs rounded-full bg-primary px-8 text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 transition hover:opacity-95 disabled:opacity-40"
               >
                 Next
               </button>
@@ -112,7 +112,7 @@ export function BookDemoFlowModal() {
 
         {step2Active && course && step2IsBook && (
           <>
-            <div className="border-b border-border-soft px-5 py-4 sm:px-8 sm:py-5">
+            <div className="border-b border-border-soft px-5 py-3 sm:px-6 sm:py-4">
               <div className="mx-auto flex max-w-lg items-stretch justify-between">
                 <div className="flex flex-1 items-center gap-0">
                   <button
@@ -144,7 +144,7 @@ export function BookDemoFlowModal() {
 
         {step2Active && course && !step2IsBook && (
           <>
-            <div className="border-b border-border-soft px-5 py-4 sm:px-8 sm:py-5">
+            <div className="border-b border-border-soft px-5 py-3 sm:px-6 sm:py-4">
               <div className="mx-auto flex max-w-lg items-stretch">
                 <div className="flex flex-1 items-center gap-0">
                   <button
