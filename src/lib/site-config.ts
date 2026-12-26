@@ -24,26 +24,54 @@ export type NavItem = { label: string; href: string };
 /** Footer & nav items that open the in-app book-demo flow instead of navigating. */
 export type FooterOrActionLink = NavItem | { label: string; openBookDemo: true };
 
-/** CuriousJr-style primary nav */
-export const mainNav: NavItem[] = [
-  { label: "School Curriculum", href: "/programs/after-school" },
-  { label: "Learn English", href: "/programs/english" },
-  { label: "Learn Maths", href: "/programs/maths" },
-  // { label: "Activity Kits", href: "/programs/activity-kits" },
-  { label: "Contact Us", href: `tel:+91${site.counsellorPhoneNational10}` },
+/** Programs shown in the header "Courses" menu and the footer. */
+export type ProgramNavItem = NavItem & { blurb: string; icon: string; tone: string };
+
+export const programNav: ProgramNavItem[] = [
+  {
+    label: "School Curriculum",
+    href: "/programs/after-school",
+    blurb: "Maths, Science, English & SST with your school syllabus",
+    icon: "🏫",
+    tone: "bg-orange-50 text-orange-600",
+  },
+  {
+    label: "Learn English",
+    href: "/programs/english",
+    blurb: "Phonics, reading and confident speaking",
+    icon: "🗣️",
+    tone: "bg-sky-50 text-sky-600",
+  },
+  {
+    label: "Learn Maths",
+    href: "/programs/maths",
+    blurb: "Mental maths, patterns and problem solving",
+    icon: "➗",
+    tone: "bg-emerald-50 text-emerald-600",
+  },
 ];
 
-/** Extra top-nav links for a signed-in learner. */
-export const learnerNav: NavItem[] = [{ label: "Fun Zone", href: "/fun-zone" }];
+export const classBands: { label: string; hint: string; href: string }[] = [
+  { label: "Class 1–3", hint: "Strong foundations", href: "/#programs" },
+  { label: "Class 4–5", hint: "Building basics", href: "/#programs" },
+  { label: "Class 6–8", hint: "Concepts & confidence", href: "/#programs" },
+];
 
-/** The signed-in account menu. */
-export const accountNav: NavItem[] = [
-  { label: "My dashboard", href: "/dashboard" },
-  { label: "My programs", href: "/my-programs" },
-  { label: "Class videos", href: "/class-videos" },
-  { label: "Report card", href: "/report-card" },
+/** Primary links (the Courses menu is separate). Used by the sitemap too. */
+export const mainNav: NavItem[] = [
+  ...programNav.map(({ label, href }) => ({ label, href })),
   { label: "Fun Zone", href: "/fun-zone" },
-  { label: "Practice tests", href: "/tests" },
+  { label: "Contact", href: "/contact" },
+];
+
+/** The signed-in learner's own pages (header account menu and mobile menu). */
+export const accountNav: (NavItem & { icon: string })[] = [
+  { label: "My classes", href: "/dashboard", icon: "🎒" },
+  { label: "My programs", href: "/my-programs", icon: "📚" },
+  { label: "Class videos", href: "/class-videos", icon: "🎬" },
+  { label: "Report card", href: "/report-card", icon: "📊" },
+  { label: "Fun Zone", href: "/fun-zone", icon: "🚀" },
+  { label: "Practice tests", href: "/tests", icon: "📝" },
 ];
 
 export const footerNav: { title: string; links: FooterOrActionLink[] }[] = [
@@ -59,16 +87,16 @@ export const footerNav: { title: string; links: FooterOrActionLink[] }[] = [
   {
     title: "Platform",
     links: [
-      { label: "Demo classes (₹9)", openBookDemo: true },
+      { label: "Book a demo class", openBookDemo: true },
+      { label: "Fun Zone", href: "/fun-zone" },
       { label: "Practice tests", href: "/tests" },
-      { label: "My dashboard", href: "/dashboard" },
+      { label: "Report card", href: "/report-card" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "Home", href: "/" },
-      { label: "Contact", href: "/contact" },
+      { label: "Contact us", href: "/contact" },
       { label: "Share Feedback", href: "/feedback" },
     ],
   },

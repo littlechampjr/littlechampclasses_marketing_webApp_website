@@ -1,49 +1,41 @@
 "use client";
 
-import { Section } from "@/components/layout/Section";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import Link from "next/link";
 import { useBookDemoFlow } from "@/providers/BookDemoFlowProvider";
 
 export function CTABand() {
   const { openPicker } = useBookDemoFlow();
 
   return (
-    <Section id="cta" className="pb-20 sm:pb-24">
-      <div className="relative overflow-hidden rounded-3xl bg-primary px-6 py-12 text-center sm:px-12 sm:py-16">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 20%, white 0, transparent 40%), radial-gradient(circle at 80% 80%, white 0, transparent 35%)",
-          }}
-          aria-hidden
-        />
+    <section id="cta" className="px-4 pb-24 pt-6 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[36px] bg-gradient-to-br from-orange-500 via-orange-500 to-amber-400 px-6 py-14 text-center sm:px-12 sm:py-20">
+        <div aria-hidden className="pointer-events-none absolute -left-20 -top-20 h-72 w-72 rounded-full bg-white/20 blur-2xl" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 -right-10 h-80 w-80 rounded-full bg-rose-500/30 blur-3xl" />
         <div className="relative">
-          <h2 className="font-display text-2xl font-bold text-primary-foreground sm:text-3xl">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-white/80">Your child&apos;s first class is waiting</p>
+          <h2 className="mx-auto mt-3 max-w-3xl font-display text-3xl font-extrabold leading-tight text-white sm:text-5xl">
             Ready to see your child shine?
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm text-primary-foreground/90 sm:text-base">
-            Join a cohort led by mentors who combine rigor with warmth—starting with a guided trial.
+          <p className="mx-auto mt-4 max-w-xl text-base text-white/90 sm:text-lg">
+            Book a live demo class today. Meet the teacher, join the class and see the difference yourself.
           </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <button
               type="button"
-              variant="secondary"
-              className="min-h-12 min-w-[200px] border-0 bg-card text-foreground hover:opacity-95"
               onClick={() => openPicker()}
+              className="inline-flex h-14 min-w-[220px] items-center justify-center rounded-full bg-white px-8 text-base font-bold text-orange-600 shadow-[0_18px_40px_-16px_rgba(124,45,18,0.6)] transition hover:-translate-y-0.5"
             >
-              View demo classes (₹9)
-            </Button>
-            <ButtonLink
+              Book a demo class
+            </button>
+            <Link
               href="/signup"
-              variant="outline"
-              className="min-h-12 min-w-[200px] border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10"
+              className="inline-flex h-14 min-w-[220px] items-center justify-center rounded-full bg-slate-950/90 px-8 text-base font-bold text-white transition hover:bg-slate-950"
             >
-              Create account
-            </ButtonLink>
+              Create free account
+            </Link>
           </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

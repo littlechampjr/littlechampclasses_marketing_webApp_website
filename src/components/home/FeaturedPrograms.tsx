@@ -4,46 +4,38 @@ import Image from "next/image";
 import { isCourseBookable } from "@/components/book-demo/courseUtils";
 import { useBookDemoFlow } from "@/providers/BookDemoFlowProvider";
 import { cn } from "@/lib/cn";
-
-const BULLET_ICONS = ["📚", "📅", "👥", "✅"] as const;
-const BULLET_BG = [
-  "bg-orange-100 text-orange-700 dark:bg-orange-950/50 dark:text-orange-200",
-  "bg-sky-100 text-sky-700 dark:bg-sky-950/50 dark:text-sky-200",
-  "bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-200",
-  "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-200",
-] as const;
+import { SectionHeading } from "@/components/home/SectionHeading";
 
 const cardClassName =
-  "flex w-full flex-col overflow-hidden items-stretch rounded-3xl border border-border-soft bg-card text-left shadow-[0_20px_50px_-24px_rgba(0,0,0,0.2)] transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "group flex h-full w-full flex-col items-stretch overflow-hidden rounded-[28px] border border-slate-200/80 bg-white text-left transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500";
 
 export function FeaturedPrograms() {
   const { courses, coursesLoading: loading, coursesError: loadError, openBookForCourse, openInterestForCourse } =
     useBookDemoFlow();
 
   return (
-    <section id="programs" className="border-b border-border-soft bg-card/40 px-4 py-14 sm:px-6 sm:py-20">
-      <div className="mx-auto max-w-6xl">
-        <div className="text-center">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            Pick a learning program &amp; get started!
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-base text-muted sm:text-lg">
-            Choose from our <strong className="text-primary">best</strong> courses for your kid{" "}
-            <span aria-hidden>⭐</span>
-            <span className="sr-only">star</span>
-          </p>
-        </div>
+    <section id="programs" className="scroll-mt-24 px-4 pb-6 pt-20 sm:px-6 lg:px-8 lg:pt-24">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="Our programs"
+          title={
+            <>
+              Pick a program, <span className="text-orange-500">start with a demo</span>
+            </>
+          }
+          text="Every program begins with a low-cost live demo class, so you and your child can try it first."
+        />
 
         {loadError ? (
           <p className="mx-auto mt-8 max-w-lg text-center text-sm text-red-600 dark:text-red-400">{loadError}</p>
         ) : null}
 
         {loading ? (
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-[520px] animate-pulse rounded-3xl bg-surface-subtle ring-1 ring-border-soft"
+                className="h-[460px] animate-pulse rounded-[28px] bg-slate-100"
               />
             ))}
           </div>
@@ -52,7 +44,7 @@ export function FeaturedPrograms() {
             <p className="font-medium text-foreground">No courses available at the moment.</p>
           </div>
         ) : (
-          <ul className="mt-12 grid gap-8 md:grid-cols-3">
+          <ul className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {courses.map((c, index) => {
               const thumb = c.thumbnailUrl?.trim() || "/courses/thumb-stories.svg";
               const rawBullets = Array.isArray(c.marketingBullets) ? c.marketingBullets : [];
@@ -70,43 +62,44 @@ export function FeaturedPrograms() {
               const title = (c.marketingTitle ?? c.title ?? "Course").trim();
               const canBookDemo = isCourseBookable(c);
 
+              const price = typeof c.priceRupees === "number" ? c.priceRupees : null;
               const inner = (
                 <>
-                  <div className="relative aspect-[4/3] bg-surface-subtle">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-orange-50">
                     <Image
                       src={thumb}
                       alt=""
                       fill
-                      className="object-cover"
+                      className="object-cover transition duration-500 group-hover:scale-[1.04]"
                       sizes="(max-width: 768px) 100vw, 33vw"
                       priority={index < 3}
                     />
+                    {canBookDemo && price !== null ? (
+                      <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-extrabold text-slate-900 shadow">
+                        Demo at ₹{price}
+                      </span>
+                    ) : null}
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-xl font-extrabold text-foreground sm:text-2xl">
-                      {title}
-                    </h3>
-                    <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">{c.description}</p>
-                    <ul className="mt-5 flex flex-1 flex-col gap-3">
-                      {lines.slice(0, 4).map((line, i) => (
-                        <li key={i} className="flex gap-3 text-sm text-foreground/90">
-                          <span
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-base ${BULLET_BG[i % 4]}`}
-                            aria-hidden
-                          >
-                            {BULLET_ICONS[i % 4]}
+                    <h3 className="font-display text-xl font-extrabold text-slate-950">{title}</h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{c.description}</p>
+                    <ul className="mt-5 flex flex-1 flex-col gap-2.5">
+                      {lines.slice(0, 3).map((line, i) => (
+                        <li key={i} className="flex gap-2.5 text-sm text-slate-700">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-50 text-[11px] font-bold text-orange-600" aria-hidden>
+                            ✓
                           </span>
-                          <span className="pt-1 leading-snug">{line}</span>
+                          <span className="leading-snug">{line}</span>
                         </li>
                       ))}
                     </ul>
                     {canBookDemo ? (
-                      <span className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-2xl bg-primary text-center text-base font-bold text-primary-foreground shadow-lg shadow-primary/25 pointer-events-none">
-                        Book a Demo
+                      <span className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-orange-500 text-sm font-bold text-white transition group-hover:bg-orange-600">
+                        Book a demo class <span aria-hidden>→</span>
                       </span>
                     ) : (
-                      <span className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-2xl border-2 border-dashed border-amber-500/50 bg-amber-500/5 text-center text-base font-bold text-amber-800 dark:text-amber-200/90">
-                        Coming soon
+                      <span className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full border border-slate-200 text-sm font-bold text-slate-600">
+                        Coming soon · Notify me
                       </span>
                     )}
                   </div>
@@ -127,7 +120,7 @@ export function FeaturedPrograms() {
                   ) : (
                     <button
                       type="button"
-                      className={cn(cardClassName, "cursor-pointer border-dashed border-2")}
+                      className={cn(cardClassName, "cursor-pointer")}
                       style={{ height: "stretch" }}
                       onClick={() => openInterestForCourse(c)}
                     >

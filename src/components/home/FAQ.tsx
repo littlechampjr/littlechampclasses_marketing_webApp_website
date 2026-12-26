@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/home/SectionHeading";
+import { site } from "@/lib/site-config";
 import { cn } from "@/lib/cn";
 
 const faqs = [
   {
     q: "What subjects do you cover?",
-    a: "We focus on early numeracy, language, reasoning, and scientific curiosity—presented in a single integrated experience appropriate for Classes 1–8.",
+    a: "Maths, Science, English and Social Studies for Classes 1–8, plus focused programs for spoken English and mental maths.",
   },
   {
     q: "How long are classes?",
@@ -16,6 +17,14 @@ const faqs = [
   {
     q: "Do parents need to sit in?",
     a: "For the youngest learners, a caring adult nearby helps. As children grow, independence increases while you still get clear weekly updates.",
+  },
+  {
+    q: "What if my child misses a class?",
+    a: "Every live class is recorded. Your child can watch it again with the teacher's notes from Class videos on the website or app.",
+  },
+  {
+    q: "How do parents see progress?",
+    a: "A weekly report card shows attendance, quiz accuracy, learning time and how actively your child took part in class.",
   },
   {
     q: "Can we change batches or timing?",
@@ -27,49 +36,60 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <Section id="faq">
-      <h2 className="text-center font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        Frequently asked questions
-      </h2>
-      <p className="mx-auto mt-3 max-w-2xl text-center text-muted">
-        Straight answers—if you need more detail, we’re one email away.
-      </p>
-      <div className="mx-auto mt-10 max-w-3xl divide-y divide-foreground/10 rounded-2xl border border-foreground/10 bg-card">
-        {faqs.map((item, i) => {
-          const isOpen = open === i;
-          return (
-            <div key={item.q} className="px-4 py-1 sm:px-6">
-              <button
-                type="button"
-                className="flex w-full items-center justify-between gap-4 py-4 text-left"
-                aria-expanded={isOpen}
-                onClick={() => setOpen(isOpen ? null : i)}
-              >
-                <span className="font-display text-base font-semibold text-foreground">{item.q}</span>
-                <span
-                  className={cn(
-                    "shrink-0 text-primary transition-transform duration-200",
-                    isOpen ? "rotate-180" : "",
-                  )}
-                  aria-hidden
+    <section id="faq" className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.3fr]">
+        <div>
+          <SectionHeading
+            align="left"
+            eyebrow="FAQs"
+            title="Questions parents ask us"
+            text="Can't find your answer? Talk to our counsellor — we're happy to help."
+          />
+          <a
+            href={`tel:+91${site.counsellorPhoneNational10}`}
+            className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 pr-6 shadow-sm transition hover:border-orange-300"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-xl" aria-hidden>
+              📞
+            </span>
+            <span>
+              <span className="block text-xs text-slate-500">Call or WhatsApp</span>
+              <span className="block font-display text-lg font-extrabold text-slate-900">+91 {site.counsellorPhoneNational10.replace(/(\d{5})(\d{5})/, "$1 $2")}</span>
+            </span>
+          </a>
+        </div>
+        <div className="divide-y divide-slate-200 rounded-[26px] border border-slate-200 bg-white">
+          {faqs.map((item, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={item.q} className="px-5 sm:px-7">
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(isOpen ? null : i)}
                 >
-                  ▼
-                </span>
-              </button>
-              <div
-                className={cn(
-                  "grid transition-[grid-template-rows] duration-200 ease-out",
-                  isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
-                )}
-              >
-                <div className="overflow-hidden">
-                  <p className="pb-4 text-sm leading-relaxed text-muted">{item.a}</p>
+                  <span className="font-display text-base font-bold text-slate-900 sm:text-lg">{item.q}</span>
+                  <span
+                    className={cn(
+                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg font-bold transition duration-200",
+                      isOpen ? "rotate-45 bg-orange-500 text-white" : "bg-slate-100 text-slate-600",
+                    )}
+                    aria-hidden
+                  >
+                    +
+                  </span>
+                </button>
+                <div className={cn("grid transition-[grid-template-rows] duration-200 ease-out", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+                  <div className="overflow-hidden">
+                    <p className="pb-5 text-sm leading-relaxed text-slate-600 sm:text-base">{item.a}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

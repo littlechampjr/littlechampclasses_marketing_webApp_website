@@ -103,14 +103,14 @@ export function CourseBanner({ slides }: { slides: CourseBannerSlide[] }) {
                 prefetch={false}
               >
                 <div className="relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-neutral-700/80 bg-[#fcf6e9] shadow-2xl shadow-black/35 transition-transform duration-300 hover:-translate-y-0.5">
-                  <div className="relative aspect-[4/5] min-h-[224px] w-full overflow-hidden bg-gradient-to-br from-neutral-400/30 via-[#e8dfd1] to-[#fcf6e9] sm:aspect-[15/13] sm:min-h-[280px] lg:min-h-[300px]">
+                  <div className={cn("relative w-full overflow-hidden", isVectorThumb ? "aspect-[4/3] bg-gradient-to-br from-neutral-400/30 via-[#e8dfd1] to-[#fcf6e9]" : "aspect-[2/1] bg-[#0b0b12]")}>
                     <Image
                       src={current.thumbnailUrl}
                       alt=""
                       fill
                       className={cn(
                         !isVectorThumb
-                          ? "object-contain object-center"
+                          ? "object-cover object-center"
                           : "object-contain object-center p-6 sm:p-8",
                         "motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]",
                         "pointer-events-none",

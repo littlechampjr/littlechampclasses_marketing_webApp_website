@@ -1,82 +1,149 @@
-import Image from "next/image";
-import { Section } from "@/components/layout/Section";
-
 /**
- * "Coming soon on mobile" banner. Compact two-column layout designed to
- * stay under ~480px total height. To swap in a real phone screenshot,
- * change the `PhoneMockup` <Image src=...> below — see the note there.
+ * "Get the app" section. The phone screens are drawn in HTML so they always match the real app's
+ * look (Fun Zone and the live class) without screenshots going stale.
  */
 export function MobileAppBanner() {
   return (
-    <Section id="mobile-app" className="!py-4 sm:!py-6">
-      <div className="relative overflow-hidden rounded-3xl border border-border-soft bg-gradient-to-br from-orange-50 via-amber-50 to-rose-50 px-5 py-5 sm:px-8 sm:py-6 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-rose-950/30">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-50"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 15% 20%, rgba(249,115,22,0.18) 0, transparent 45%), radial-gradient(circle at 90% 80%, rgba(244,63,94,0.15) 0, transparent 40%)",
-          }}
-          aria-hidden
-        />
-
-        <div className="relative grid items-center gap-6 md:grid-cols-[1.4fr_1fr] md:gap-8">
-          {/* Left: pitch + CTA */}
-          <div className="text-center md:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-primary">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" aria-hidden />
-              Coming soon
+    <section id="mobile-app" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 overflow-hidden rounded-[36px] bg-gradient-to-br from-indigo-950 via-slate-950 to-slate-900 px-6 py-14 sm:px-12 lg:grid-cols-2 lg:py-0">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/30 blur-3xl" />
+        <div className="relative lg:py-16">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-orange-200 ring-1 ring-white/15">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" aria-hidden />
+            Coming soon on Google Play
+          </span>
+          <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight text-white sm:text-[2.6rem]">
+            Every class, in your pocket
+          </h2>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
+            The Little Champ Junior app brings live classes, recordings, the Fun Zone and your
+            child&apos;s report card to your phone — with a reminder before every class.
+          </p>
+          <ul className="mt-7 grid max-w-lg grid-cols-2 gap-3 text-sm font-semibold text-slate-200">
+            {[
+              ["🔔", "Class reminders"],
+              ["🔥", "Learning streaks"],
+              ["🏆", "Daily challenge"],
+              ["📊", "Weekly report card"],
+            ].map(([icon, t]) => (
+              <li key={t} className="flex items-center gap-2.5 rounded-xl bg-white/[0.06] px-3.5 py-2.5 ring-1 ring-white/10">
+                <span aria-hidden>{icon}</span>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 inline-flex items-center gap-3 rounded-xl bg-black px-4 py-2 text-white ring-1 ring-white/20" role="img" aria-label="Google Play — coming soon">
+            <PlayStoreIcon className="h-7 w-7" />
+            <span className="leading-tight">
+              <span className="block text-[10px] uppercase tracking-wider text-white/70">Coming soon on</span>
+              <span className="block font-display text-base font-bold">Google Play</span>
             </span>
-            <h2 className="mt-3 font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl md:text-[28px] md:leading-[1.15]">
-              Study on your schedule,
-              <br className="hidden sm:inline" /> from anywhere in the world.
-            </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted md:mx-0">
-              The LittleChamp Classes app is on its way. Live classes, doubt sessions, and your child&apos;s
-              progress — all in your pocket.
-            </p>
-
-            <div className="mt-4 flex flex-col items-center gap-1.5 md:items-start">
-              <GooglePlayBadge />
-              <p className="text-[11px] text-muted">
-                We&apos;ll let you know the moment it&apos;s live on Google Play.
-              </p>
-            </div>
-          </div>
-
-          {/* Right: dual phone mockup (stacked & overlapping) */}
-          <div className="relative flex items-center justify-center md:justify-end">
-            <DualPhoneMockup />
           </div>
         </div>
+
+        <div className="relative flex h-[440px] items-end justify-center gap-5 sm:h-[500px] lg:h-[560px]">
+          <Phone className="translate-y-8 -rotate-6">
+            <FunZoneScreen />
+          </Phone>
+          <Phone className="hidden rotate-3 sm:block">
+            <LiveScreen />
+          </Phone>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
-/**
- * "GET IT ON Google Play" badge, rendered inline so we don't depend on an
- * external asset. Disabled / non-interactive while the app isn't live.
- */
-function GooglePlayBadge() {
+function Phone({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <div
-      role="img"
-      aria-label="Google Play — coming soon"
-      className="relative inline-flex items-center gap-2.5 rounded-lg bg-black px-4 py-1.5 text-white shadow-lg shadow-black/20 ring-1 ring-white/10 select-none"
-    >
-      <PlayStoreIcon className="h-6 w-6" />
-      <div className="flex flex-col leading-tight text-left">
-        <span className="text-[9px] font-medium uppercase tracking-wider text-white/80">
-          Get it on
-        </span>
-        <span className="font-display text-sm font-semibold tracking-tight">Google Play</span>
+    <div className={`relative h-[420px] w-[205px] shrink-0 rounded-[2.4rem] bg-slate-800 p-2 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] ring-1 ring-white/10 sm:h-[470px] sm:w-[230px] ${className ?? ""}`}>
+      <div className="absolute left-1/2 top-3.5 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-black" />
+      <div className="h-full w-full overflow-hidden rounded-[2rem] bg-[#FFF9F3]">{children}</div>
+    </div>
+  );
+}
+
+function FunZoneScreen() {
+  return (
+    <div className="flex h-full flex-col px-3 pb-3 pt-9 text-slate-900">
+      <p className="font-display text-base font-extrabold">Fun Zone</p>
+      <p className="text-[9px] text-slate-500">Learn something new every day</p>
+      <div className="mt-2.5 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 p-2.5 text-white">
+        <div className="flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/25 text-sm">🔥</span>
+          <div>
+            <p className="font-display text-sm font-extrabold leading-none">5-day streak</p>
+            <p className="text-[8px] text-white/85">Keep it going today!</p>
+          </div>
+        </div>
+        <div className="mt-2 flex justify-between">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+            <span
+              key={i}
+              className={`flex h-4 w-4 items-center justify-center rounded-full text-[7px] font-bold ${i < 5 ? "bg-white text-orange-600" : "bg-white/25"}`}
+            >
+              {i < 5 ? "✓" : d}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="mt-3 text-[10px] font-extrabold">⚡ Daily Challenge</p>
+      <div className="mt-1.5 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 p-2.5 text-white">
+        <span className="rounded bg-sky-400/90 px-1.5 py-0.5 text-[7px] font-bold">Maths</span>
+        <p className="mt-1 font-display text-sm font-extrabold">Number Ninja</p>
+        <p className="text-[8px] text-white/75">5 questions · 5 min</p>
+        <span className="mt-1.5 block rounded-lg bg-orange-500 py-1 text-center text-[9px] font-bold">Start challenge</span>
+      </div>
+      <p className="mt-3 text-[10px] font-extrabold">▶ Quick Bites</p>
+      <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+        {[
+          ["from-sky-400 to-blue-600", "🌧️", "Rain"],
+          ["from-emerald-400 to-teal-600", "🌍", "Day & night"],
+          ["from-violet-400 to-fuchsia-600", "🚀", "Rockets"],
+        ].map(([g, e, t]) => (
+          <div key={t}>
+            <div className={`flex aspect-[3/4] items-center justify-center rounded-xl bg-gradient-to-br ${g} text-lg`}>{e}</div>
+            <p className="mt-0.5 truncate text-[7px] font-semibold">{t}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LiveScreen() {
+  return (
+    <div className="flex h-full flex-col bg-slate-950 pt-8 text-white">
+      <div className="flex items-center justify-between px-3">
+        <span className="rounded bg-red-500 px-1.5 py-0.5 text-[8px] font-extrabold">LIVE</span>
+        <span className="text-[8px] text-slate-400">Science · 32 min</span>
+      </div>
+      <div className="relative mx-3 mt-2 flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/40 to-orange-500/30 text-5xl">
+        👩‍🏫
+        <span className="absolute bottom-1.5 left-1.5 rounded bg-black/50 px-1.5 py-0.5 text-[7px]">Teacher</span>
+      </div>
+      <div className="mx-3 mt-2 rounded-2xl bg-white p-2 text-slate-900">
+        <p className="text-[7px] font-extrabold uppercase tracking-wider text-orange-600">Quick quiz</p>
+        <p className="text-[9px] font-bold">Plants make food using…</p>
+        <div className="mt-1 grid grid-cols-2 gap-1 text-[8px] font-bold">
+          <span className="rounded bg-emerald-500 py-1 text-center text-white">Sunlight ✓</span>
+          <span className="rounded bg-slate-100 py-1 text-center">Moonlight</span>
+        </div>
+      </div>
+      <div className="mx-3 mt-2 space-y-1">
+        <p className="rounded-xl bg-white/10 px-2 py-1 text-[8px]"><b className="text-sky-300">Riya:</b> Leaves are green because… 🌿</p>
+        <p className="rounded-xl bg-orange-500/20 px-2 py-1 text-[8px]"><b className="text-orange-300">Teacher:</b> Chlorophyll! Well done 👏</p>
+      </div>
+      <div className="mt-auto flex justify-around border-t border-white/10 py-2.5 text-base">
+        <span>🎤</span>
+        <span className="rounded-full bg-amber-400 px-3 text-sm">✋</span>
+        <span>💬</span>
       </div>
     </div>
   );
 }
 
 function PlayStoreIcon({ className }: { className?: string }) {
-  // Multicolor Google Play triangle. Pure SVG, no external dependency.
   return (
     <svg viewBox="0 0 512 512" className={className} aria-hidden>
       <defs>
@@ -102,68 +169,5 @@ function PlayStoreIcon({ className }: { className?: string }) {
       <path d="M299 256l65 63-266 161c-7 4-15 4-22 0l223-224z" fill="url(#gp-c)" />
       <path d="M364 193l78 45c20 11 20 36 0 47l-78 45-65-63 65-74z" fill="url(#gp-b)" />
     </svg>
-  );
-}
-
-/**
- * Two phones, staggered & overlapping (reference design). Back phone sits
- * upper-right, front phone lower-left and on top. Both use the same image
- * for now — swap one src later for variety.
- *
- * Footprint sized to keep total banner height under ~480px.
- */
-function DualPhoneMockup() {
-  return (
-    <div className="relative h-[300px] w-[240px] sm:h-[340px] sm:w-[280px] md:h-[360px] md:w-[300px]">
-      {/* Soft glow behind */}
-      <div
-        className="pointer-events-none absolute -inset-4 -z-10 rounded-[40%] bg-primary/20 blur-3xl"
-        aria-hidden
-      />
-      {/* Back phone — upper-right, slightly rotated */}
-      <div className="absolute right-0 top-0 z-0 rotate-[6deg]">
-        <PhoneMockup src={"/mobileview.webp"} />
-      </div>
-      {/* Front phone — lower-left, on top */}
-      <div className="absolute bottom-0 left-0 z-10 -rotate-[4deg]">
-        <PhoneMockup src={"/mobileview2.webp"} />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Compact phone mockup. Fixed height keeps the whole banner well under 500px.
- *
- * To swap the screen artwork:
- *   1. Drop your image into /public (e.g. /public/app-preview.png), or
- *   2. Use a web URL — but for next/image you must add the host to
- *      next.config.ts → images.remotePatterns. If you'd rather skip that,
- *      change <Image .../> below to a plain <img src="https://..." />.
- */
-function PhoneMockup({ src }: { src: string }) {
-  return (
-    <div className="relative h-[230px] w-[115px] sm:h-[260px] sm:w-[130px] md:h-[280px] md:w-[140px]">
-      <div className="relative h-full w-full rounded-[1.5rem] border-[6px] border-neutral-900 bg-neutral-900 shadow-2xl shadow-black/30 dark:border-neutral-800">
-        {/* Notch */}
-        <div className="absolute left-1/2 top-1.5 z-10 h-3 w-14 -translate-x-1/2 rounded-b-xl bg-neutral-900 dark:bg-neutral-800" />
-        {/* Screen */}
-        <div className="relative h-full w-full overflow-hidden rounded-[1.15rem] bg-gradient-to-b from-amber-100 via-orange-50 to-rose-100 dark:from-amber-900/40 dark:via-orange-900/30 dark:to-rose-900/30">
-          <Image
-            src={src}
-            alt="LittleChamp Classes app preview"
-            fill
-            className="object-cover"
-            sizes="170px"
-            priority={false}
-          />
-          {/* Subtle top sheen */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-white/30 to-transparent"
-            aria-hidden
-          />
-        </div>
-      </div>
-    </div>
   );
 }

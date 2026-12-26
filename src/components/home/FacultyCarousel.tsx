@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/home/SectionHeading";
 import { getApiBaseUrl } from "@/lib/api/config";
 import type { PublicTeacher } from "@/lib/api/teachers";
 import { FacultyCarouselClient } from "./FacultyCarouselClient";
@@ -19,7 +19,7 @@ import { FacultyCarouselClient } from "./FacultyCarouselClient";
 const CACHE_TTL_MS = 5 * 60 * 1000;
 let cache: { promise: Promise<PublicTeacher[]>; fetchedAt: number } | null = null;
 
-function fetchTeachersOnce(): Promise<PublicTeacher[]> {
+export function fetchTeachersOnce(): Promise<PublicTeacher[]> {
   const now = Date.now();
   if (cache && now - cache.fetchedAt < CACHE_TTL_MS) {
     return cache.promise;
@@ -52,16 +52,17 @@ export function FacultyCarousel() {
   if (!teachers || teachers.length === 0) return null;
 
   return (
-    <Section id="faculty">
-      <h2 className="text-center font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-        Meet our Faculty
-      </h2>
-      <p className="mx-auto mt-3 max-w-2xl text-center text-muted">
-        Our teachers are no less than wizards! <span aria-hidden>🪄</span>
-      </p>
-      <div className="mt-10">
-        <FacultyCarouselClient teachers={teachers} />
+    <section id="faculty" className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="Our mentors"
+          title="Meet the teachers your child will love"
+          text="Mentors from IIT & NIT who make every concept simple, visual and fun."
+        />
+        <div className="mt-12">
+          <FacultyCarouselClient teachers={teachers} />
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

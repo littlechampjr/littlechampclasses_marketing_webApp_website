@@ -1,61 +1,60 @@
-import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/home/SectionHeading";
 
 const items = [
   {
-    title: "IIT / NIT mentors who love teaching kids",
-    body: "Bite-sized, visual steps so young minds stay curious—not overwhelmed.",
+    title: "Mentors from IIT & NIT",
+    body: "Teachers who explain with pictures, stories and real objects, so ideas stick — not rote learning.",
     icon: "🎓",
-    tone: "from-primary/20 to-accent/10",
+    tone: "from-orange-100 to-amber-50",
   },
   {
-    title: "Tiny batches, real interaction",
-    body: "Every child gets airtime: speaking, asking, and practicing at their pace.",
-    icon: "👥",
-    tone: "from-accent/20 to-primary/10",
+    title: "Small batches, real attention",
+    body: "Children raise a hand, come on stage and answer live quizzes. Nobody sits silently at the back.",
+    icon: "🙋",
+    tone: "from-sky-100 to-cyan-50",
   },
   {
-    title: "Structured path, joyful rhythm",
-    body: "Weekly goals and parent-friendly updates so progress is visible and steady.",
+    title: "Progress parents can see",
+    body: "A weekly report card with attendance, quiz accuracy and learning time — plus a daily learning streak.",
     icon: "📈",
-    tone: "from-amber-200/40 to-primary/15",
+    tone: "from-emerald-100 to-lime-50",
   },
   {
-    title: "Practice-led, like the best apps",
-    body: "Short loops, instant feedback, and celebrations—without losing the human touch.",
-    icon: "✨",
-    tone: "from-sky-200/50 to-accent/15",
+    title: "Learning beyond class",
+    body: "Recordings, notes, practice tests and a Fun Zone with science videos and a new challenge every day.",
+    icon: "🚀",
+    tone: "from-violet-100 to-fuchsia-50",
   },
 ];
 
 export function Features() {
   return (
-    <Section id="why-us" className="border-y border-border-soft bg-card/70 backdrop-blur-sm">
-      <div className="text-center">
-        <h2 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Why families choose us
-        </h2>
-        <p className="mx-auto mt-3 max-w-2xl text-muted">
-          Built with the same clarity as leading learning platforms—orange energy, calm blues, and
-          room to breathe.
-        </p>
-      </div>
-      <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((item) => (
-          <li
-            key={item.title}
-            className="group rounded-2xl border border-border-soft bg-background/80 p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-lg hover:shadow-primary/10"
-          >
-            <div
-              className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${item.tone} text-3xl shadow-inner ring-1 ring-black/5`}
-              aria-hidden
+    <section id="why-us" className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="Why parents choose us"
+          title={
+            <>
+              Built for how children <span className="text-orange-500">actually learn</span>
+            </>
+          }
+          text="Short, lively live classes with lots of talking, doing and celebrating — and everything a parent needs to follow along."
+        />
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item) => (
+            <li
+              key={item.title}
+              className="group rounded-[26px] border border-slate-200/80 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgba(15,23,42,0.4)]"
             >
-              {item.icon}
-            </div>
-            <h3 className="mt-4 font-display text-lg font-bold text-foreground">{item.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
-          </li>
-        ))}
-      </ul>
-    </Section>
+              <div className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br text-[1.7rem] ${item.tone}`} aria-hidden>
+                {item.icon}
+              </div>
+              <h3 className="mt-5 font-display text-lg font-extrabold text-slate-900">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
