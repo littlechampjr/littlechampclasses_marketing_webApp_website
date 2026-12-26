@@ -30,7 +30,7 @@ const items = [
 export function Features() {
   return (
     <section id="why-us" className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1180px]">
         <SectionHeading
           eyebrow="Why parents choose us"
           title={

@@ -5,14 +5,14 @@
 export function MobileAppBanner() {
   return (
     <section id="mobile-app" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 overflow-hidden rounded-[36px] bg-gradient-to-br from-indigo-950 via-slate-950 to-slate-900 px-6 py-14 sm:px-12 lg:grid-cols-2 lg:py-0">
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 overflow-hidden rounded-[36px] bg-gradient-to-br from-indigo-950 via-slate-950 to-slate-900 px-6 py-14 sm:px-12 lg:grid-cols-2 lg:py-0">
         <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-orange-500/30 blur-3xl" />
         <div className="relative lg:py-16">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-orange-200 ring-1 ring-white/15">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" aria-hidden />
             Coming soon on Google Play
           </span>
-          <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight text-white sm:text-[2.6rem]">
+          <h2 className="mt-5 font-display text-[1.75rem] font-extrabold leading-tight text-white sm:text-[2rem]">
             Every class, in your pocket
           </h2>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">

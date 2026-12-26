@@ -9,7 +9,7 @@ const steps = [
 export function HowItWorks() {
   return (
     <section id="how-it-works" className="bg-gradient-to-b from-orange-50/70 to-white px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1180px]">
         <SectionHeading eyebrow="How it works" title="Start in three simple steps" />
         <ol className="relative mt-14 grid gap-6 md:grid-cols-3">
           <span aria-hidden className="absolute left-[16%] right-[16%] top-9 hidden border-t-2 border-dashed border-orange-200 md:block" />

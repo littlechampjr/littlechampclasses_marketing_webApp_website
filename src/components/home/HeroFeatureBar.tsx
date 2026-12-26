@@ -7,7 +7,7 @@ const items = [
 
 export function HeroFeatureBar() {
   return (
-    <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div className="relative z-10 mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-8">
       <ul className="grid gap-3 rounded-[28px] border border-slate-200/70 bg-white p-3 shadow-[0_24px_60px_-30px_rgba(15,23,42,0.35)] sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => (
           <li key={item.title} className="flex items-center gap-3.5 rounded-2xl p-3.5">

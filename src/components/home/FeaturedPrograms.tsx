@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { SectionHeading } from "@/components/home/SectionHeading";
 
 const cardClassName =
-  "group flex h-full w-full flex-col items-stretch overflow-hidden rounded-[28px] border border-slate-200/80 bg-white text-left transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500";
+  "group flex h-full w-full flex-col items-stretch overflow-hidden rounded-3xl border border-slate-200/80 bg-white text-left transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(15,23,42,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500";
 
 export function FeaturedPrograms() {
   const { courses, coursesLoading: loading, coursesError: loadError, openBookForCourse, openInterestForCourse } =
@@ -15,7 +15,7 @@ export function FeaturedPrograms() {
 
   return (
     <section id="programs" className="scroll-mt-24 px-4 pb-6 pt-20 sm:px-6 lg:px-8 lg:pt-24">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[1180px]">
         <SectionHeading
           eyebrow="Our programs"
           title={
@@ -65,7 +65,7 @@ export function FeaturedPrograms() {
               const price = typeof c.priceRupees === "number" ? c.priceRupees : null;
               const inner = (
                 <>
-                  <div className="relative aspect-[16/10] overflow-hidden bg-orange-50">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-orange-50">
                     <Image
                       src={thumb}
                       alt=""
@@ -80,8 +80,8 @@ export function FeaturedPrograms() {
                       </span>
                     ) : null}
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-xl font-extrabold text-slate-950">{title}</h3>
+                  <div className="flex flex-1 flex-col p-5">
+                    <h3 className="font-display text-lg font-extrabold text-slate-950">{title}</h3>
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{c.description}</p>
                     <ul className="mt-5 flex flex-1 flex-col gap-2.5">
                       {lines.slice(0, 3).map((line, i) => (
@@ -94,11 +94,11 @@ export function FeaturedPrograms() {
                       ))}
                     </ul>
                     {canBookDemo ? (
-                      <span className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-orange-500 text-sm font-bold text-white transition group-hover:bg-orange-600">
+                      <span className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-orange-500 text-sm font-bold text-white transition group-hover:bg-orange-600">
                         Book a demo class <span aria-hidden>→</span>
                       </span>
                     ) : (
-                      <span className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full border border-slate-200 text-sm font-bold text-slate-600">
+                      <span className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-full border border-slate-200 text-sm font-bold text-slate-600">
                         Coming soon · Notify me
                       </span>
                     )}

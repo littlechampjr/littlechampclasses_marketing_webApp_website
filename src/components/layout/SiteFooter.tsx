@@ -16,7 +16,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t border-slate-200 bg-gradient-to-b from-white to-orange-50/60">
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1180px] px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
             <Logo />

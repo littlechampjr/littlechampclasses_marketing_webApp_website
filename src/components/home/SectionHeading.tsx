@@ -23,14 +23,14 @@ export function SectionHeading({
       </p>
       <h2
         className={cn(
-          "mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-[2.6rem]",
+          "mt-3 font-display text-[1.75rem] font-extrabold leading-tight tracking-tight sm:text-[2rem]",
           dark ? "text-white" : "text-slate-950",
         )}
       >
         {title}
       </h2>
       {text ? (
-        <p className={cn("mt-4 text-base leading-relaxed sm:text-lg", dark ? "text-slate-300" : "text-slate-600")}>{text}</p>
+        <p className={cn("mt-3 text-base leading-relaxed", dark ? "text-slate-300" : "text-slate-600")}>{text}</p>
       ) : null}
     </div>
   );

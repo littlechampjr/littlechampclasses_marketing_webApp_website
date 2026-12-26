@@ -60,7 +60,7 @@ export function CuriousHero() {
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(1100px_520px_at_85%_-10%,rgba(251,146,60,0.22),transparent_60%),radial-gradient(800px_480px_at_-10%_30%,rgba(56,189,248,0.14),transparent_60%)]"
       />
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-8 lg:pb-20 lg:pt-16">
+      <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:px-8 lg:pb-20 lg:pt-16">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3.5 py-1.5 text-xs font-bold text-orange-700 shadow-sm">
             <span className="relative flex h-2 w-2">
@@ -69,7 +69,7 @@ export function CuriousHero() {
             </span>
             Live online classes · Class 1 to 8
           </span>
-          <h1 className="mt-5 font-display text-[2.2rem] font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem]">
+          <h1 className="mt-5 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight text-slate-950 sm:text-[2.25rem] lg:text-[2.5rem]">
             The Ultimate Playground for{" "}
             <span className="relative whitespace-nowrap text-orange-500">
               Active Brains
@@ -83,7 +83,7 @@ export function CuriousHero() {
               </svg>
             </span>
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600">
             Joyful live classes in Maths, Science and English where every child speaks, asks and
             practises — with recordings, daily challenges and a weekly report card for parents.
           </p>
@@ -91,13 +91,13 @@ export function CuriousHero() {
             <button
               type="button"
               onClick={() => openPicker()}
-              className="inline-flex h-14 items-center justify-center rounded-full bg-orange-500 px-8 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgba(249,115,22,0.9)] transition hover:-translate-y-0.5 hover:bg-orange-600"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-orange-500 px-8 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgba(249,115,22,0.9)] transition hover:-translate-y-0.5 hover:bg-orange-600"
             >
               Book a demo class
             </button>
             <Link
               href="#programs"
-              className="inline-flex h-14 items-center justify-center rounded-full border border-slate-200 bg-white px-8 text-base font-bold text-slate-900 transition hover:border-slate-300 hover:bg-slate-50"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-slate-200 bg-white px-8 text-base font-bold text-slate-900 transition hover:border-slate-300 hover:bg-slate-50"
             >
               Explore courses
             </Link>

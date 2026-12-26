@@ -37,7 +37,7 @@ export function FAQ() {
 
   return (
     <section id="faq" className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
-      <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.3fr]">
+      <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[0.9fr_1.3fr]">
         <div>
           <SectionHeading
             align="left"

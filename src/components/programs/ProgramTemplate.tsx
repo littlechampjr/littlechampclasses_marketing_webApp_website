@@ -58,7 +58,7 @@ export function ProgramTemplate({
       <section className="relative overflow-hidden bg-slate-950 px-4 pb-20 pt-14 text-white sm:px-6 lg:px-8 lg:pb-24 lg:pt-20">
         <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-orange-500/20 blur-3xl" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+        <div className="relative mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <nav aria-label="Breadcrumb" className="text-xs font-semibold text-slate-400">
               <Link href="/" className="text-slate-400 hover:text-white">
@@ -69,13 +69,13 @@ export function ProgramTemplate({
               </span>
               <span className="text-slate-300">{eyebrow}</span>
             </nav>
-            <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+            <h1 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.5rem]">
               <span aria-hidden className="mr-2">
                 {emoji}
               </span>
               {title}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{description}</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300">{description}</p>
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">
               {bullets.map((b) => (
                 <li key={b} className="flex gap-2.5 text-sm text-slate-200">
@@ -90,13 +90,13 @@ export function ProgramTemplate({
               <button
                 type="button"
                 onClick={book}
-                className="inline-flex h-14 items-center justify-center rounded-full bg-orange-500 px-8 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgba(249,115,22,0.9)] transition hover:-translate-y-0.5 hover:bg-orange-600"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-orange-500 px-8 text-base font-bold text-white shadow-[0_14px_34px_-12px_rgba(249,115,22,0.9)] transition hover:-translate-y-0.5 hover:bg-orange-600"
               >
                 {ctaLabel}
               </button>
               <a
                 href="#class-flow"
-                className="inline-flex h-14 items-center justify-center rounded-full bg-white/10 px-8 text-base font-bold text-white ring-1 ring-white/15 transition hover:bg-white/15 hover:text-white"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-white/10 px-8 text-base font-bold text-white ring-1 ring-white/15 transition hover:bg-white/15 hover:text-white"
               >
                 See a class plan
               </a>
@@ -140,7 +140,7 @@ export function ProgramTemplate({
 
       {highlights.length > 0 ? (
         <section className="px-4 pt-16 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-[1180px]">
             <SectionHeading eyebrow="What's included" title="Everything in this program" />
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {highlights.map((h) => (
@@ -157,7 +157,7 @@ export function ProgramTemplate({
       ) : null}
 
       <section id="class-flow" className="scroll-mt-24 px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
-        <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-[1180px]">
           <SectionHeading
             eyebrow="Inside one class"
             title={
@@ -180,12 +180,12 @@ export function ProgramTemplate({
       </section>
 
       <section className="px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-slate-950 px-6 py-12 text-white sm:px-10 lg:px-14">
+        <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[32px] bg-slate-950 px-6 py-12 text-white sm:px-10 lg:px-14">
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-orange-500/25 blur-3xl" />
           <div className="relative grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-center">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">How the demo works</p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Try it before you decide</h2>
+              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold tracking-tight sm:text-[2rem]">Try it before you decide</h2>
               <p className="mt-3 text-slate-300">
                 {price !== null && bookable
                   ? `The demo costs just ₹${price}. If your child doesn't enjoy it, you don't continue — simple.`

@@ -84,7 +84,7 @@ export function LiveClassShowcase() {
   return (
     <section className="relative overflow-hidden bg-slate-950 px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+      <div className="relative mx-auto grid max-w-[1180px] items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <SectionHeading
             dark

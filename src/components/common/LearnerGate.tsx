@@ -48,7 +48,7 @@ export function LearnerGate({
           <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-20 h-80 w-80 rounded-full bg-orange-500/25 blur-3xl" />
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">Members only</p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+            <h1 className="mt-3 font-display text-[1.75rem] font-extrabold tracking-tight sm:text-[2rem]">{title}</h1>
             <p className="mx-auto mt-3 max-w-md text-slate-300">
               Log in with your mobile number to open {title}. New here? Creating an account is free and takes a minute.
             </p>

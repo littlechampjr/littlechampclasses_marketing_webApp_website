@@ -115,7 +115,7 @@ export function LearnerHero({
                 </span>
               ) : null}
             </div>
-            <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Hi {name}, ready to learn?</h1>
+            <h1 className="mt-1 font-display text-[1.75rem] font-extrabold tracking-tight sm:text-[2rem]">Hi {name}, ready to learn?</h1>
             <p className="mt-2 text-sm text-slate-300 sm:text-base">
               {enrolled
                 ? "Your live classes, recordings and weekly progress are all in one place."

@@ -40,6 +40,9 @@ function formatMmSs(totalSec: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+const shortDate = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short" });
+const batchDates = (b: ApiCourseBatch) => `${shortDate.format(new Date(b.startsAt))} – ${shortDate.format(new Date(b.endsAt))}`;
+
 export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: BookDemoCheckoutContentProps) {
   const router = useRouter();
   const { token, user, establishSession } = useAuth();
@@ -59,19 +62,27 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
     resetCooldown,
   } = useOtpChallenge();
 
+  // Only batches that have not ended can be booked; the soonest comes first.
+  const openBatches = useMemo(() => {
+    const now = Date.now();
+    return course.batches
+      .filter((b) => new Date(b.endsAt).getTime() >= now)
+      .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime());
+  }, [course]);
+
   useEffect(() => {
     setStep("form");
     setGrade(1);
-    setBatchId(course.batches[0]?.id ?? "");
+    setBatchId(openBatches[0]?.id ?? "");
     // Logged-in users: lock the phone to their account number (no override).
     setPhoneNational(isLoggedIn ? user!.phoneNational10 : "");
     setOtp("");
     resetCooldown();
-  }, [course, resetCooldown, isLoggedIn, user]);
+  }, [course, openBatches, resetCooldown, isLoggedIn, user]);
 
   const batch: ApiCourseBatch | undefined = useMemo(
-    () => course.batches.find((b) => b.id === batchId),
-    [course, batchId],
+    () => openBatches.find((b) => b.id === batchId),
+    [openBatches, batchId],
   );
 
   const programTitle = course.marketingTitle?.trim() || course.title || "Program";
@@ -346,23 +357,29 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
               </div>
             </div>
 
-            {course.batches.length > 1 && (
+            {openBatches.length === 0 ? (
+              <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
+                New batches are opening soon. Call us and we&apos;ll reserve a seat for your child.
+              </p>
+            ) : null}
+
+            {openBatches.length > 1 && (
               <div>
                 <p className="text-sm font-semibold text-foreground">Choose batch</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {course.batches.map((b) => (
+                  {openBatches.map((b) => (
                     <button
                       key={b.id}
                       type="button"
                       onClick={() => setBatchId(b.id)}
                       className={cn(
-                        "min-h-10 min-w-10 rounded-full border-2 text-sm font-bold transition",
+                        "min-h-10 min-w-10 rounded-full border-2 px-4 text-sm font-bold transition",
                         batchId === b.id
                           ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/25"
                           : "border-border-soft bg-card text-foreground hover:border-primary/50",
                       )}
                     >
-                      {b.code}
+                      {batchDates(b)}
                     </button>
                   ))}
                 </div>

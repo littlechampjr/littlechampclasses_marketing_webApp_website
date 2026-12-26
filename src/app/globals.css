@@ -49,7 +49,7 @@ html.dark {
   --color-ring: var(--ring);
   --color-surface-subtle: var(--surface-subtle);
   --color-border-soft: var(--border-soft);
-  --font-sans: var(--font-dm-sans);
+  --font-sans: var(--font-reddit-sans);
 }
 
 html {
@@ -59,7 +59,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-family: var(--font-reddit-sans), system-ui, sans-serif;
 }
 
 /* Soft CuriousJr-style page wash (light) */
@@ -83,7 +83,7 @@ html.dark body::before {
 }
 
 .font-display {
-  font-family: var(--font-nunito), var(--font-dm-sans), system-ui, sans-serif;
+  font-family: var(--font-reddit-sans), system-ui, sans-serif;
 }
 
 /* Hand-drawn underline (CuriousJr-style) */

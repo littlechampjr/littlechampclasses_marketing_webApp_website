@@ -219,7 +219,7 @@ export function SiteHeader() {
         scrolled ? "border-slate-200/80 shadow-[0_6px_24px_-16px_rgba(15,23,42,0.35)]" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:h-[72px] lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-4 sm:px-6 lg:h-[72px] lg:px-8">
         <Logo />
 
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
