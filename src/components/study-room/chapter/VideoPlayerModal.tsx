@@ -2,7 +2,7 @@
 
 import { CloseOutlined, PlaySquareOutlined } from "@ant-design/icons";
 import { Modal } from "antd";
-import { useState } from "react";
+import { TrackedVideo } from "@/components/video/TrackedVideo";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -10,42 +10,23 @@ type Props = {
   title: string;
   videoUrl: string;
   onClose: () => void;
+  /** Small label above the title. */
+  eyebrow?: string;
+  /** Set for Fun Zone videos, so the view is counted. */
+  funVideoId?: string;
+  /** Portrait clip (Quick Bites). */
+  vertical?: boolean;
 };
 
-function VideoPlayerBody({ videoUrl }: { videoUrl: string }) {
-  const [videoError, setVideoError] = useState(false);
-
-  if (videoError) {
-    return (
-      <div className="rounded-xl bg-rose-50 p-6 text-center dark:bg-rose-950/40">
-        <p className="font-medium text-foreground">This video could not be played in the browser.</p>
-        <a
-          href={videoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex text-sm font-bold text-primary underline-offset-2 hover:underline"
-        >
-          Open video in new tab
-        </a>
-      </div>
-    );
-  }
-
-  return (
-    <div className={cn("aspect-video w-full overflow-hidden rounded-xl bg-black ring-1 ring-black/20")}>
-      <video
-        controls
-        playsInline
-        preload="none"
-        className="h-full w-full"
-        src={videoUrl}
-        onError={() => setVideoError(true)}
-      />
-    </div>
-  );
-}
-
-export function VideoPlayerModal({ open, title, videoUrl, onClose }: Props) {
+export function VideoPlayerModal({
+  open,
+  title,
+  videoUrl,
+  onClose,
+  eyebrow = "Lecture",
+  funVideoId,
+  vertical = false,
+}: Props) {
   return (
     <Modal
       open={open}
@@ -53,7 +34,7 @@ export function VideoPlayerModal({ open, title, videoUrl, onClose }: Props) {
       footer={null}
       title={null}
       closable={false}
-      width={920}
+      width={vertical ? 520 : 920}
       centered
       destroyOnHidden
       rootClassName={cn(
@@ -82,7 +63,7 @@ export function VideoPlayerModal({ open, title, videoUrl, onClose }: Props) {
               <PlaySquareOutlined className="text-2xl" aria-hidden />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-primary/90">Lecture</p>
+              <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-primary/90">{eyebrow}</p>
               <h2 className="font-display text-lg font-extrabold leading-tight tracking-tight text-foreground line-clamp-2 sm:text-xl">
                 {title}
               </h2>
@@ -101,7 +82,14 @@ export function VideoPlayerModal({ open, title, videoUrl, onClose }: Props) {
             </button>
           </header>
           <div className="bg-zinc-950 p-3 sm:p-4">
-            <VideoPlayerBody key={videoUrl} videoUrl={videoUrl} />
+            <TrackedVideo
+              key={videoUrl}
+              videoUrl={videoUrl}
+              title={title}
+              funVideoId={funVideoId}
+              vertical={vertical}
+              autoPlay
+            />
           </div>
         </div>
       ) : null}

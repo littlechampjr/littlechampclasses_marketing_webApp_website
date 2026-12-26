@@ -33,6 +33,19 @@ export const mainNav: NavItem[] = [
   { label: "Contact Us", href: `tel:+91${site.counsellorPhoneNational10}` },
 ];
 
+/** Extra top-nav links for a signed-in learner. */
+export const learnerNav: NavItem[] = [{ label: "Fun Zone", href: "/fun-zone" }];
+
+/** The signed-in account menu. */
+export const accountNav: NavItem[] = [
+  { label: "My dashboard", href: "/dashboard" },
+  { label: "My programs", href: "/my-programs" },
+  { label: "Class videos", href: "/class-videos" },
+  { label: "Report card", href: "/report-card" },
+  { label: "Fun Zone", href: "/fun-zone" },
+  { label: "Practice tests", href: "/tests" },
+];
+
 export const footerNav: { title: string; links: FooterOrActionLink[] }[] = [
   {
     title: "Programs",
@@ -64,6 +77,7 @@ export const footerNav: { title: string; links: FooterOrActionLink[] }[] = [
     links: [
       { label: "Terms", href: "/policies/terms" },
       { label: "Privacy", href: "/policies/privacy" },
+      { label: "Delete account", href: "/delete-account" },
     ],
   },
 ];

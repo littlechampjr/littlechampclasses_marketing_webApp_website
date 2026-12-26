@@ -25,3 +25,8 @@ export async function patchUserProfile(
     token,
   });
 }
+
+/** Permanently deletes the signed-in learner and their activity. Payment records are kept. */
+export async function deleteMyAccount(token: string) {
+  return apiFetch<{ ok: boolean }>("/api/users/me", { method: "DELETE", token });
+}

@@ -1,14 +1,27 @@
 "use client";
 
-import {CalendarOutlined, ClockCircleOutlined, LeftOutlined, PaperClipOutlined, RightOutlined } from "@ant-design/icons";
+import {
+  BarChartOutlined,
+  CalendarOutlined,
+  ClockCircleOutlined,
+  LeftOutlined,
+  PaperClipOutlined,
+  RightOutlined,
+  RocketOutlined,
+} from "@ant-design/icons";
 import { Button, Drawer, Select, Skeleton, Space } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { CoursePurchaseBannerSection } from "@/components/course-purchase/CoursePurchaseBannerSection";
 import { useBatchWeekSchedule } from "@/hooks/useBatchWeekSchedule";
+import { useLiveStatuses } from "@/hooks/useLiveStatuses";
+import { useNow } from "@/hooks/useNow";
+import type { LiveClassStatus } from "@/lib/api/live";
 import type { ApiLearnerClassSession, ApiLearnerDashboard } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
+import { ClassActions, LiveBadge, sessionPhase } from "./ClassActions";
+import { RecentClasses } from "./RecentClasses";
 
 const FALLBACK_THUMB = "/courses/thumb-stories.svg";
 
@@ -58,6 +71,16 @@ export function PremiumLearnerDashboard({
     weekOffset,
     drawerOpen && Boolean(batchId),
   );
+
+  const visibleIds = useMemo(
+    () => [
+      ...data.todaySessions.map((x) => x.id),
+      ...data.upcomingSessions.map((x) => x.id),
+      ...(weekData?.days.flatMap((d) => d.sessions.map((x) => x.id)) ?? []),
+    ],
+    [data.todaySessions, data.upcomingSessions, weekData],
+  );
+  const statuses = useLiveStatuses(token, visibleIds);
 
   const selectOptions = useMemo(
     () =>
@@ -138,11 +161,11 @@ export function PremiumLearnerDashboard({
             </>
           ) : data.todaySessions.length > 0 ? (
             data.todaySessions.map((session) => (
-              <LearnerClassCard key={session.id} session={session} mode="today" />
+              <LearnerClassCard key={session.id} session={session} mode="today" status={statuses[session.id]} />
             ))
           ) : data.upcomingSessions.length > 0 ? (
             data.upcomingSessions.map((session) => (
-              <LearnerClassCard key={session.id} session={session} mode="upcoming" />
+              <LearnerClassCard key={session.id} session={session} mode="upcoming" status={statuses[session.id]} />
             ))
           ) : (
             <div className="col-span-full rounded-2xl border border-dashed border-border-soft bg-surface-subtle/60 px-6 py-14 text-center dark:bg-card">
@@ -157,6 +180,25 @@ export function PremiumLearnerDashboard({
             </div>
           )}
         </div>
+
+        {batchId ? <RecentClasses token={token} batchId={batchId} /> : null}
+
+        <nav aria-label="More for your child" className="mt-12 grid gap-4 sm:grid-cols-2">
+          <QuickLink
+            href="/report-card"
+            icon={<BarChartOutlined />}
+            title="Weekly report card"
+            text="Quizzes, attendance and learning time, week by week."
+            tone="sky"
+          />
+          <QuickLink
+            href="/fun-zone"
+            icon={<RocketOutlined />}
+            title="Fun Zone"
+            text="Quick Bites videos, Wonder of the Day and today's challenge."
+            tone="orange"
+          />
+        </nav>
 
         <div className="mt-8 flex flex-col items-center gap-6 sm:mt-10">
           <Link
@@ -264,7 +306,7 @@ export function PremiumLearnerDashboard({
                         key={s.id}
                         className="rounded-xl border border-border-soft bg-card p-0 shadow-sm transition hover:border-primary/30 dark:shadow-none"
                       >
-                        <ScheduleSessionRow session={s} />
+                        <ScheduleSessionRow session={s} status={statuses[s.id]} />
                       </li>
                     ))}
                   </ul>
@@ -286,91 +328,134 @@ export function PremiumLearnerDashboard({
   );
 }
 
-function ScheduleSessionRow({ session: s }: { session: ApiLearnerClassSession }) {
-  const meet = s.meetUrl?.trim() ?? "";
-  const inner = (
-    <div className="flex gap-3 p-3">
-      <div className="relative h-15 w-16 shrink-0 overflow-hidden rounded-lg bg-foreground/5">
-        <Image
-          src={
-            s.teacherImageUrl?.trim() ? s.teacherImageUrl.trim() : teacherThumbForSubject(s.subject)
-          }
-          alt=""
-          fill
-          className="object-cover"
-          sizes="64px"
-          unoptimized={
-            !s.teacherImageUrl?.trim() ||
-            s.teacherImageUrl.endsWith(".svg") ||
-            s.teacherImageUrl.endsWith(".webp")
-          }
-        />
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="text-xs font-semibold text-accent">{s.subject}</p>
-        <p className="truncate font-bold text-foreground">{s.title}</p>
-        <Space size={10} className="mt-1 text-xs text-muted">
-          <span className="inline-flex items-center gap-1">
-            <ClockCircleOutlined />
-            {s.startsAtLabel}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <ClockCircleOutlined />
-            {s.durationLabel}
-          </span>
-        </Space>
-        {meet ? (
-          <p className="mt-2 text-xs font-semibold text-primary">Tap to join live class</p>
-        ) : null}
-      </div>
-      {s.hasAttachments ? (
-        <PaperClipOutlined className="mt-auto shrink-0 text-primary" aria-label="Attachments" />
-      ) : null}
-    </div>
-  );
-
-  if (meet) {
-    return (
-      <a
-        href={meet}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block rounded-xl text-inherit no-underline outline-offset-2 transition hover:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+function QuickLink({
+  href,
+  icon,
+  title,
+  text,
+  tone,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  title: string;
+  text: string;
+  tone: "sky" | "orange";
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "group flex items-center gap-4 rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md sm:p-5",
+        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+        tone === "sky"
+          ? "border-sky-200 bg-gradient-to-br from-sky-50 to-card dark:border-sky-900/50 dark:from-sky-950/40"
+          : "border-orange-200 bg-gradient-to-br from-orange-50 to-card dark:border-orange-900/50 dark:from-orange-950/40",
+      )}
+    >
+      <span
+        aria-hidden
+        className={cn(
+          "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl text-white",
+          tone === "sky" ? "bg-sky-500" : "bg-primary",
+        )}
       >
-        {inner}
-      </a>
-    );
-  }
-
-  return inner;
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-base font-extrabold text-foreground">{title}</span>
+        <span className="mt-0.5 block text-sm text-muted">{text}</span>
+      </span>
+      <RightOutlined className="text-muted transition group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
+    </Link>
+  );
 }
 
-function LearnerClassCard({ session, mode }: { session: ApiLearnerClassSession; mode: "today" | "upcoming" }) {
+function ScheduleSessionRow({ session: s, status }: { session: ApiLearnerClassSession; status: LiveClassStatus | undefined }) {
+  const now = useNow(30_000);
+  const live = sessionPhase(s, status, now) === "live";
+  return (
+    <div className="p-3">
+      <div className="flex gap-3">
+        <div className="relative h-15 w-16 shrink-0 overflow-hidden rounded-lg bg-foreground/5">
+          <Image
+            src={
+              s.teacherImageUrl?.trim() ? s.teacherImageUrl.trim() : teacherThumbForSubject(s.subject)
+            }
+            alt=""
+            fill
+            className="object-cover"
+            sizes="64px"
+            unoptimized={
+              !s.teacherImageUrl?.trim() ||
+              s.teacherImageUrl.endsWith(".svg") ||
+              s.teacherImageUrl.endsWith(".webp")
+            }
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-2 text-xs font-semibold text-accent">
+            {s.subject}
+            {live ? <LiveBadge /> : null}
+          </p>
+          <p className="truncate font-bold text-foreground">{s.title}</p>
+          <Space size={10} className="mt-1 text-xs text-muted">
+            <span className="inline-flex items-center gap-1">
+              <ClockCircleOutlined />
+              {s.startsAtLabel}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <ClockCircleOutlined />
+              {s.durationLabel}
+            </span>
+          </Space>
+        </div>
+        {s.hasAttachments ? (
+          <PaperClipOutlined className="mt-auto shrink-0 text-primary" aria-label="Has class notes" />
+        ) : null}
+      </div>
+      <div className="mt-3">
+        <ClassActions session={s} status={status} compact />
+      </div>
+    </div>
+  );
+}
+
+function LearnerClassCard({
+  session,
+  mode,
+  status,
+}: {
+  session: ApiLearnerClassSession;
+  mode: "today" | "upcoming";
+  status: LiveClassStatus | undefined;
+}) {
+  const now = useNow(30_000);
   const thumb =
     session.teacherImageUrl?.trim() || teacherThumbForSubject(session.subject);
   const svg = thumb.endsWith(".svg");
-  const meet = session.meetUrl?.trim() ?? "";
+  const live = sessionPhase(session, status, now) === "live";
 
-  const whenBadge =
-    mode === "today" ? (
-      <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-200">
-        Today
-      </span>
-    ) : session.isTomorrow ? (
-      <span className="inline-flex items-center rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-950 dark:text-amber-100">
-        Tomorrow
-      </span>
-    ) : (
-      <span className="inline-flex max-w-full truncate rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-950 dark:text-sky-100">
-        {session.dayLabel}
-      </span>
-    );
+  const whenBadge = live ? (
+    <LiveBadge />
+  ) : mode === "today" ? (
+    <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:text-emerald-200">
+      Today
+    </span>
+  ) : session.isTomorrow ? (
+    <span className="inline-flex items-center rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-bold text-amber-950 dark:text-amber-100">
+      Tomorrow
+    </span>
+  ) : (
+    <span className="inline-flex max-w-full truncate rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-950 dark:text-sky-100">
+      {session.dayLabel}
+    </span>
+  );
 
-  const card = (
+  return (
     <article
       className={cn(
-        "group overflow-hidden rounded-2xl border border-border-soft bg-card shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md dark:shadow-none",
-        meet ? "cursor-pointer" : "",
+        "flex flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:border-primary/30 hover:shadow-md dark:shadow-none",
+        live ? "border-red-300 ring-2 ring-red-500/20 dark:border-red-900" : "border-border-soft",
       )}
     >
       <div className="flex gap-4 p-4 sm:p-5">
@@ -408,35 +493,18 @@ function LearnerClassCard({ session, mode }: { session: ApiLearnerClassSession; 
               {session.durationLabel}
             </span>
           </div>
+          {session.teacherName ? <p className="mt-1 text-xs text-muted">with {session.teacherName}</p> : null}
 
           {session.statusMicrocopy ? (
-            <div className="mt-1 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-950 dark:text-emerald-100">
+            <div className="mt-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-950 dark:text-emerald-100">
               {session.statusMicrocopy}
             </div>
           ) : null}
-          {meet ? (
-            <p className="mt-2 text-xs font-semibold text-primary">Tap card to join live class</p>
-          ) : null}
         </div>
       </div>
-      {session.statusMicrocopy ? (
-        <div className="sr-only">{session.statusMicrocopy}</div>
-      ) : null}
+      <div className="mt-auto border-t border-border-soft px-4 py-3 sm:px-5">
+        <ClassActions session={session} status={status} />
+      </div>
     </article>
   );
-
-  if (meet) {
-    return (
-      <a
-        href={meet}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="block rounded-2xl no-underline text-inherit outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
-      >
-        {card}
-      </a>
-    );
-  }
-
-  return card;
 }

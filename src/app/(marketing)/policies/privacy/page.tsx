@@ -25,6 +25,15 @@ export default function PrivacyPage() {
           </a>
           .
         </p>
+        <h2 className="pt-4 font-display text-lg font-bold text-foreground">Deleting your account</h2>
+        <p>
+          You can delete your account and your child&apos;s data at any time: in the app (Profile → Delete account), on this
+          website, or by contacting us. See{" "}
+          <Link className="text-primary hover:underline" href="/delete-account">
+            how to delete your account
+          </Link>{" "}
+          for what is removed and what we must keep.
+        </p>
       </div>
     </Section>
   );
