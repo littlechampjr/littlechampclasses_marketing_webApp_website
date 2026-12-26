@@ -67,7 +67,7 @@ export function ChapterContentClient({ enrollmentId, chapterId }: Props) {
     if (tab === "lectures") return "Videos";
     if (tab === "classNotes") return "Class Notes";
     if (tab === "chapterPdf") return "Chapter PDF";
-    return "DHA's Sol";
+    return "Homework solutions";
   }, [tab]);
 
   if (authLoading) {

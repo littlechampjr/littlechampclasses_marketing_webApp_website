@@ -9,7 +9,7 @@ export const CHAPTER_TAB_ITEMS: PillTabItem<ChapterTabKey>[] = [
   { key: "lectures", label: "Lectures" },
   { key: "classNotes", label: "Class Notes", shortLabel: "Notes" },
   { key: "chapterPdf", label: "Chapter PDF", shortLabel: "PDF" },
-  { key: "dhaSol", label: "DHA's Sol", shortLabel: "DHA" },
+  { key: "dhaSol", label: "Homework solutions", shortLabel: "Solutions" },
 ];
 
 type Props = {

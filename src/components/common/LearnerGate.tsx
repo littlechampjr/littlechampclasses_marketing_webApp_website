@@ -3,7 +3,7 @@
 import { Skeleton } from "antd";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { ApiUser } from "@/lib/api/types";
 import { useAuth } from "@/providers/AuthProvider";
 
@@ -25,8 +25,9 @@ export function LearnerGate({
   title: string;
   children: (session: { token: string; user: ApiUser }) => ReactNode;
 }) {
-  const { token, user, loading } = useAuth();
+  const { token, user, loading, refreshUser } = useAuth();
   const router = useRouter();
+  const [retrying, setRetrying] = useState(false);
   const needsProfile = Boolean(user && !user.profileComplete);
 
   useEffect(() => {
@@ -37,6 +38,35 @@ export function LearnerGate({
     return (
       <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 lg:px-8">
         <Skeleton active paragraph={{ rows: 6 }} />
+      </div>
+    );
+  }
+  if (token && !user) {
+    // Saved login, but the server could not be reached: offer a retry instead of a fresh OTP.
+    return (
+      <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 lg:px-8">
+        <div role="alert" className="rounded-3xl border border-dashed border-border-soft bg-surface-subtle/50 px-6 py-12 text-center">
+          <span aria-hidden className="text-4xl">
+            📡
+          </span>
+          <h1 className="mt-3 font-display text-xl font-extrabold text-foreground">We can&apos;t reach Little Champ right now</h1>
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-muted">
+            Please check your internet connection and try again. You are still logged in.
+          </p>
+          <button
+            type="button"
+            disabled={retrying}
+            className="mt-6 inline-flex h-12 items-center justify-center rounded-full bg-orange-500 px-8 text-sm font-bold text-white transition hover:bg-orange-600 disabled:opacity-60"
+            onClick={() => {
+              setRetrying(true);
+              refreshUser()
+                .catch(() => undefined)
+                .finally(() => setRetrying(false));
+            }}
+          >
+            {retrying ? "Trying…" : "Try again"}
+          </button>
+        </div>
       </div>
     );
   }

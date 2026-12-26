@@ -7,6 +7,15 @@ import { cn } from "@/lib/cn";
 import { formatDurationHms } from "@/lib/format-duration";
 import { subjectInitials, subjectPlaceholderStyles } from "./subject-visuals";
 
+/** "Shubham Rai" → "SR": the mentor's own initials when there is no photo. */
+const nameInitials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join("") || "✦";
+
 export type VideoCardProps = {
   lecture: ApiChapterLecture;
   subjectKey: string;
@@ -40,15 +49,17 @@ export const VideoCard = memo(function VideoCard({
         <p className="min-w-0 flex-1 font-display text-base font-bold leading-snug tracking-tight text-foreground line-clamp-2 sm:text-[1.05rem]">
           {lecture.title}
         </p>
-        <div
-          className={cn(
-            "flex shrink-0 items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-2.5 py-1",
-            "text-xs font-bold tabular-nums text-orange-900 dark:border-orange-900/40 dark:bg-orange-950/35 dark:text-orange-100",
-          )}
-        >
-          <ClockCircleOutlined className="text-sm text-primary" aria-hidden />
-          {formatDurationHms(lecture.durationSec)}
-        </div>
+        {lecture.durationSec > 0 ? (
+          <div
+            className={cn(
+              "flex shrink-0 items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/90 px-2.5 py-1",
+              "text-xs font-bold tabular-nums text-orange-900 dark:border-orange-900/40 dark:bg-orange-950/35 dark:text-orange-100",
+            )}
+          >
+            <ClockCircleOutlined className="text-sm text-primary" aria-hidden />
+            {formatDurationHms(lecture.durationSec)}
+          </div>
+        ) : null}
       </div>
 
       {/* Subject + mentor — unified panel (no floating empty strip) */}
@@ -110,7 +121,7 @@ export const VideoCard = memo(function VideoCard({
                   }}
                 >
                   <span className="text-lg font-extrabold leading-none tracking-tight sm:text-xl">
-                    {subjectInitials(tag)}
+                    {mentorName ? nameInitials(mentorName) : subjectInitials(tag)}
                   </span>
                   <span className="text-[0.6rem] font-semibold uppercase tracking-wider opacity-80">
                     Mentor

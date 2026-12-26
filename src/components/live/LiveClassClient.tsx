@@ -217,6 +217,21 @@ export function LiveClassClient({ sessionId }: { sessionId: string }) {
   }
 }
 
+/** Google Calendar "add event" link, so a parent gets the phone's own reminder before class. */
+function calendarLink(s: LiveJoinResponse["session"]): string {
+  const stamp = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const start = Date.parse(s.startsAt);
+  const end = start + Math.max(15, s.durationMinutes || 60) * 60_000;
+  const url = typeof window === "undefined" ? "" : `${window.location.origin}/live/${encodeURIComponent(s.id)}`;
+  const q = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Little Champ Junior: ${s.title}`,
+    dates: `${stamp(start)}/${stamp(end)}`,
+    details: `${s.subject}${s.teacherName ? ` with ${s.teacherName}` : ""}. Join here 10 minutes early: ${url}`,
+  });
+  return `https://calendar.google.com/calendar/render?${q.toString()}`;
+}
+
 function Lobby({ join }: { join: LiveJoinResponse }) {
   const now = useNow(1000);
   const left = Math.max(0, Math.round((Date.parse(join.session.startsAt) - now) / 1000));
@@ -243,6 +258,17 @@ function Lobby({ join }: { join: LiveJoinResponse }) {
               <p className="mt-2 text-sm text-muted">
                 The waiting room opens 10 minutes before class{opensIn > 0 ? ` (in ${formatCountdown(opensIn)})` : ""}.
               </p>
+              {opensIn > 0 ? (
+                <a
+                  href={calendarLink(s)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-full border-2 border-primary/40 bg-card px-5 text-sm font-bold text-primary transition hover:bg-primary hover:text-primary-foreground"
+                >
+                  📅 Add to calendar
+                  <span className="sr-only">(opens Google Calendar in a new tab)</span>
+                </a>
+              ) : null}
             </>
           ) : (
             <>

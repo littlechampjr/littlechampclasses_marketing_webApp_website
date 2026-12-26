@@ -17,7 +17,7 @@ export function TestAttemptClient() {
   const attemptId = String(params.attemptId ?? "");
   const router = useRouter();
   const { token, loading: authLoading } = useAuth();
-  const { message } = App.useApp();
+  const { message, modal } = App.useApp();
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [instr, setInstr] = useState<{ open: boolean; text: string }>({ open: false, text: "" });
@@ -186,7 +186,7 @@ export function TestAttemptClient() {
             type="button"
             variant="primary"
             onClick={() => {
-              Modal.confirm({
+              modal.confirm({
                 title: "Submit test?",
                 content: "You will not be able to change your answers after submitting.",
                 okText: "Submit",

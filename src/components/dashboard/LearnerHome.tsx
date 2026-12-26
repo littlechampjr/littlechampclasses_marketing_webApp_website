@@ -119,7 +119,7 @@ export function LearnerHero({
             <p className="mt-2 text-sm text-slate-300 sm:text-base">
               {enrolled
                 ? "Your live classes, recordings and weekly progress are all in one place."
-                : "Book a ₹1 live demo class, then explore the Fun Zone and today's challenge."}
+                : "Book a live demo class, then explore the Fun Zone and today's challenge."}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <button
@@ -171,7 +171,7 @@ function StreakCard({ streak }: { streak: FunZone["streak"] }) {
         {streak.current}
         <span className="ml-1 text-base font-bold text-slate-500">{streak.current === 1 ? "day" : "days"} 🔥</span>
       </p>
-      <p className="mt-1 text-xs font-semibold text-slate-500">Best: {streak.best} days</p>
+      <p className="mt-1 text-xs font-semibold text-slate-500">Best: {streak.best} {streak.best === 1 ? "day" : "days"}</p>
       <ol className="mt-4 flex justify-between gap-1" aria-label="This week">
         {streak.week.map((d) => (
           <li key={d.ymd} className="flex flex-col items-center gap-1">
@@ -270,7 +270,13 @@ export function LearnerFunStrip({ data }: { data: FunZone | null }) {
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105"
           />
-        ) : null}
+        ) : (
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-br from-violet-600 via-fuchsia-600 to-orange-500">
+            <span className="absolute left-1/2 top-[38%] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/25 text-2xl ring-1 ring-white/40 backdrop-blur transition group-hover:scale-110">
+              ▶
+            </span>
+          </div>
+        )}
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
         <div className="relative">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-amber-300">Wonder of the day</p>

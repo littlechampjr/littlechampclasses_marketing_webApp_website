@@ -84,6 +84,7 @@ export const accountNav: (NavItem & { icon: string })[] = [
   { label: "Report card", href: "/report-card", icon: "📊" },
   { label: "Fun Zone", href: "/fun-zone", icon: "🚀" },
   { label: "Practice tests", href: "/tests", icon: "📝" },
+  { label: "Doubts & PTM", href: "/doubts", icon: "🙋" },
 ];
 
 export const footerNav: { title: string; links: FooterOrActionLink[] }[] = [

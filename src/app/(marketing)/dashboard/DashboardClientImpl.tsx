@@ -13,6 +13,7 @@ import { FeaturedPrograms } from "@/components/home/FeaturedPrograms";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { LiveClassShowcase } from "@/components/home/LiveClassShowcase";
 import { useLearnerDashboard } from "@/hooks/useLearnerDashboard";
+import { useLiveStatuses } from "@/hooks/useLiveStatuses";
 import { useNow } from "@/hooks/useNow";
 import { LearnerGate } from "@/components/common/LearnerGate";
 import { useAuth } from "@/providers/AuthProvider";
@@ -126,15 +127,20 @@ function SignedInHome({
 }) {
   const fun = useFunZone(token);
   const hasPurchases = learnerDash?.hasPurchases ?? false;
-  const now = useNow(60_000);
+  const now = useNow(30_000);
+  const todayIds = useMemo(() => learnerDash?.todaySessions.map((s) => s.id) ?? [], [learnerDash]);
+  const statuses = useLiveStatuses(token, todayIds);
   const nextSession = useMemo(() => {
     if (!learnerDash) return null;
-    const notOver = (s: { startsAt: string; durationMinutes: number }) =>
-      new Date(s.startsAt).getTime() + s.durationMinutes * 60_000 > now;
+    // A class the teacher has started comes first; one the teacher has ended no longer counts as "next".
+    const live = learnerDash.todaySessions.find((s) => statuses[s.id]?.phase === "live");
+    if (live) return live;
+    const notOver = (s: { id: string; startsAt: string; durationMinutes: number }) =>
+      statuses[s.id]?.phase !== "ended" && new Date(s.startsAt).getTime() + s.durationMinutes * 60_000 > now;
     return (
       learnerDash.todaySessions.find(notOver) ?? learnerDash.upcomingSessions.find(notOver) ?? null
     );
-  }, [learnerDash, now]);
+  }, [learnerDash, now, statuses]);
 
   return (
     <div className="pb-6">

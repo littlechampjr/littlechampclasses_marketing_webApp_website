@@ -11,7 +11,7 @@ import {
 } from "react";
 import { apiFetch } from "@/lib/api/client";
 import { patchUserProfile, verifyAuthOtp } from "@/lib/api/auth";
-import type { ApiUser } from "@/lib/api/types";
+import { ApiError, type ApiUser } from "@/lib/api/types";
 
 const STORAGE_KEY = "lcc_token";
 
@@ -77,12 +77,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           token: t,
         });
         if (!cancelled) setUser(data.user);
-      } catch {
-        window.localStorage.removeItem(STORAGE_KEY);
-        if (!cancelled) {
-          setToken(null);
-          setUser(null);
+      } catch (e) {
+        // Only a rejected or unknown login signs the parent out. A dropped connection or a server
+        // hiccup keeps the saved login, so the next visit works without a new OTP.
+        const status = e instanceof ApiError ? e.status : 0;
+        if (status === 401 || status === 403 || status === 404) {
+          window.localStorage.removeItem(STORAGE_KEY);
+          if (!cancelled) setToken(null);
         }
+        if (!cancelled) setUser(null);
       } finally {
         if (!cancelled) setLoading(false);
       }

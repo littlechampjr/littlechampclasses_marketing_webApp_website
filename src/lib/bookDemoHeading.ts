@@ -28,23 +28,14 @@ const ORDINAL: Record<number, string> = {
   6: "6th",
   7: "7th",
   8: "8th",
-  9: "9th",
 };
 
 export function gradeToOrdinal(grade: number): string {
   return ORDINAL[grade] ?? `${grade}th`;
 }
 
-export function buildBookDemoHeading(
-  programTitle: string,
-  grade: number,
-  batchCode: string,
-  startsAtIso: string,
-  endsAtIso: string,
-): string {
-  const startsAt = new Date(startsAtIso);
-  const endsAt = new Date(endsAtIso);
-  const range = formatBatchDateRange(startsAt, endsAt);
+/** "Learn English · Class 3": the batch dates are shown on their own line under it. */
+export function buildBookDemoHeading(programTitle: string, grade: number): string {
   const title = programTitle.trim() || "Program";
-  return `${title} Grade ${gradeToOrdinal(grade)}${batchCode} (${range})`;
+  return `${title} · Class ${grade}`;
 }

@@ -14,7 +14,7 @@ import {
 } from "@/lib/api/bookDemo";
 import { ApiError } from "@/lib/api/types";
 import type { ApiCourse, ApiCourseBatch } from "@/lib/api/types";
-import { buildBookDemoHeading } from "@/lib/bookDemoHeading";
+import { buildBookDemoHeading, gradeToOrdinal } from "@/lib/bookDemoHeading";
 import { parseIndianMobileNational10 } from "@/lib/phone";
 import {
   loadRazorpayScript,
@@ -26,7 +26,7 @@ import { useOtpChallenge } from "@/hooks/useOtpChallenge";
 import { useAuth } from "@/providers/AuthProvider";
 import { useBookDemoFlow } from "@/providers/BookDemoFlowProvider";
 
-const GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+const GRADES = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
 export type BookDemoCheckoutContentProps = {
   course: ApiCourse;
@@ -72,7 +72,8 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
 
   useEffect(() => {
     setStep("form");
-    setGrade(1);
+    const known = user?.childGrade;
+    setGrade(typeof known === "number" && known >= 1 && known <= 8 ? known : 1);
     setBatchId(openBatches[0]?.id ?? "");
     // Logged-in users: lock the phone to their account number (no override).
     setPhoneNational(isLoggedIn ? user!.phoneNational10 : "");
@@ -89,7 +90,7 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
 
   const heading = useMemo(() => {
     if (!batch) return "";
-    return buildBookDemoHeading(programTitle, grade, batch.code, batch.startsAt, batch.endsAt);
+    return buildBookDemoHeading(programTitle, grade);
   }, [batch, grade, programTitle]);
 
   const courseDurationLine = batch
@@ -351,7 +352,7 @@ export function BookDemoCheckoutContent({ course, onClose, onBackToPrograms }: B
                         : "border-border-soft bg-card text-foreground hover:border-primary/50",
                     )}
                   >
-                    {g === 1 ? "1st" : g === 2 ? "2nd" : g === 3 ? "3rd" : `${g}th`}
+                    {gradeToOrdinal(g)}
                   </button>
                 ))}
               </div>

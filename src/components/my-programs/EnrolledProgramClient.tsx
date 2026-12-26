@@ -9,6 +9,7 @@ import { TestsListClient } from "@/app/(marketing)/tests/TestsListClient";
 import { CourseDescriptionTab } from "@/components/my-programs/CourseDescriptionTab";
 import { CourseProgramHeader } from "@/components/my-programs/CourseProgramHeader";
 import { EnrollmentCard } from "@/components/my-programs/EnrollmentCard";
+import { HomeworkList } from "@/components/my-programs/HomeworkList";
 import { StudyRoom } from "@/components/study-room/StudyRoom";
 import { PillTabBar } from "@/components/ui/PillTabBar";
 import { useEnrolledProgram } from "@/hooks/useEnrolledProgram";
@@ -31,12 +32,14 @@ export function EnrolledProgramClient({ enrollmentId }: Props) {
   );
 
   const showEnrolledTabs = Boolean(data?.isEnrolled);
+  const hasDescription = Boolean(data?.course.purchaseFlow?.enabled);
 
+  // An enrolled child lands in the Study Room; the sales description comes last.
   const tabDefs = useMemo((): { key: TabKey; label: string }[] => {
-    const base: { key: TabKey; label: string }[] = [{ key: "description", label: "Course Description" }];
-    if (!showEnrolledTabs) return base;
-    return [...base, { key: "study", label: "Study Room" }, { key: "homework", label: "Homework" }];
-  }, [showEnrolledTabs]);
+    const about: { key: TabKey; label: string }[] = hasDescription ? [{ key: "description", label: "Course Description" }] : [];
+    if (!showEnrolledTabs) return about;
+    return [{ key: "study", label: "Study Room" }, { key: "homework", label: "Homework & tests" }, ...about];
+  }, [showEnrolledTabs, hasDescription]);
 
   const validKeys = useMemo(() => new Set(tabDefs.map((t) => t.key)), [tabDefs]);
 
@@ -49,8 +52,8 @@ export function EnrolledProgramClient({ enrollmentId }: Props) {
       }
       return null;
     };
-    return pick(tabQuery) ?? "description";
-  }, [tabQuery, validKeys]);
+    return pick(tabQuery) ?? tabDefs[0]?.key ?? "description";
+  }, [tabQuery, validKeys, tabDefs]);
 
   const onTabChange = useCallback(
     (k: TabKey) => {
@@ -114,17 +117,6 @@ export function EnrolledProgramClient({ enrollmentId }: Props) {
 
   const { course, enrollment, teachers, faqs, studyRoom } = data;
 
-  if (!course.purchaseFlow?.enabled) {
-    return (
-      <div className="mx-auto max-w-lg px-4 py-16 sm:px-6">
-        <p className="text-muted">This program is not available for viewing.</p>
-        <Link href="/my-programs" className="mt-6 inline-block font-bold text-primary">
-          Back to programs
-        </Link>
-      </div>
-    );
-  }
-
   return (
     <div className="mx-auto max-w-6xl px-4 pb-20 pt-6 sm:px-6 sm:pt-8">
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -178,6 +170,7 @@ export function EnrolledProgramClient({ enrollmentId }: Props) {
             ) : null}
             {effectiveTab === "homework" ? (
               <div className="pb-8">
+                <HomeworkList items={data.homework ?? []} />
                 <TestsListClient courseId={enrollment.courseId} compact />
               </div>
             ) : null}

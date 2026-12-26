@@ -55,19 +55,16 @@ export function OtpInput({
 
   const handleChange = (index: number, raw: string) => {
     const digits = raw.replace(/\D/g, "");
-    if (digits.length > 1) {
-      const len = applyDigits(digits);
-      requestAnimationFrame(() => focusAt(Math.min(len, LENGTH - 1)));
+    if (!digits) {
+      onChange((value.slice(0, index) + value.slice(index + 1)).slice(0, LENGTH));
       return;
     }
-    const ch = digits[0] ?? "";
-    const prefix = value.slice(0, index);
-    const suffix = value.slice(index + 1);
-    const next = (prefix + ch + suffix).slice(0, LENGTH);
+    // One box can receive several digits: SMS autofill or a pasted code (whole code), or fast typing
+    // that lands before focus moves on (old digit + new digit). Spread them from this box onwards.
+    const next = (digits.length >= LENGTH ? digits : value.slice(0, index) + digits + value.slice(index + digits.length)).slice(0, LENGTH);
     onChange(next);
-    if (ch && index < LENGTH - 1) {
-      requestAnimationFrame(() => focusAt(index + 1));
-    }
+    const filled = digits.length >= LENGTH ? LENGTH : index + digits.length;
+    focusAt(Math.min(filled, LENGTH - 1));
   };
 
   const handleKeyDown = (index: number, e: KeyboardEvent<HTMLInputElement>) => {
@@ -114,7 +111,6 @@ export function OtpInput({
           type="text"
           inputMode="numeric"
           autoComplete={i === 0 ? "one-time-code" : "off"}
-          maxLength={1}
           value={d}
           disabled={disabled}
           className={cn(

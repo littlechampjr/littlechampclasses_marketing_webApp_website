@@ -254,6 +254,16 @@ export type ApiEnrolledProgramResponse = {
   teachers: ApiProgramTeacher[];
   faqs: ApiProgramFaq[];
   studyRoom: { subjects: ApiStudySubject[] };
+  /** Homework the teacher set for this program or batch, soonest due first. */
+  homework?: ApiProgramHomework[];
+};
+
+export type ApiProgramHomework = {
+  id: string;
+  title: string;
+  description: string;
+  dueAt: string;
+  attachmentUrl: string;
 };
 
 export class ApiError extends Error {

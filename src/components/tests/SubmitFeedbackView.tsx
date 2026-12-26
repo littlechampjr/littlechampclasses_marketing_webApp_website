@@ -19,12 +19,12 @@ export function SubmitFeedbackView({ attemptId, token }: Props) {
   const router = useRouter();
   const [value, setValue] = useState(0);
   const [submitting, setSubmitting] = useState(false);
-  const [skipped, setSkipped] = useState(false);
 
-  const onContinue = async () => {
+  const onContinue = async (skip = false) => {
     setSubmitting(true);
+    const skipped = skip || value < 1;
     try {
-      await postTestFeedback(attemptId, { rating: skipped || value < 1 ? null : value, skipped }, token);
+      await postTestFeedback(attemptId, { rating: skipped ? null : value, skipped }, token);
     } catch {
       /* still navigate */
     } finally {
@@ -56,21 +56,18 @@ export function SubmitFeedbackView({ attemptId, token }: Props) {
       <div className="mt-4">
         <button
           type="button"
-          onClick={() => {
-            setSkipped((s) => !s);
-            if (!skipped) setValue(0);
-          }}
+          onClick={() => void onContinue(true)}
+          disabled={submitting}
           className={cn(
             "text-sm font-medium text-muted underline decoration-dotted underline-offset-2",
             "hover:text-foreground",
-            skipped && "text-foreground",
           )}
         >
-          Skip feedback
+          Skip and see results
         </button>
       </div>
       <div className="mt-10">
-        <Button type="button" variant="primary" onClick={onContinue} disabled={submitting}>
+        <Button type="button" variant="primary" onClick={() => void onContinue()} disabled={submitting}>
           {submitting ? "…" : "View results"}
         </Button>
       </div>

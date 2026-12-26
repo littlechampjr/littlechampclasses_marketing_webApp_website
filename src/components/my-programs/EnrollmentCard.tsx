@@ -14,7 +14,7 @@ type Props = {
 export function EnrollmentCard({ course, enrollment, className }: Props) {
   const pf = course.purchaseFlow;
 
-  const programLine = pf?.previewCardProgramLine?.trim() || "MASTER PROGRAM";
+  const programLine = pf?.previewCardProgramLine?.trim() || (course.isDemo ? "DEMO CLASS" : "PROGRAM");
   const thumb = course.thumbnailUrl?.trim() || "/courses/thumb-stories.svg";
   const title = course.marketingTitle?.trim() || course.title.trim();
 
@@ -22,10 +22,6 @@ export function EnrollmentCard({ course, enrollment, className }: Props) {
     pf?.subjects?.length && pf.subjects.length > 0
       ? pf.subjects.join(", ")
       : "—";
-
-  if (!pf?.enabled) {
-    return null;
-  }
 
   return (
     <aside
@@ -59,18 +55,20 @@ export function EnrollmentCard({ course, enrollment, className }: Props) {
         <li className="flex gap-2 text-muted">
           <CalendarOutlined className="mt-0.5 shrink-0 text-primary" aria-hidden />
           <span>
-            <span className="font-semibold text-foreground">{pf.dateLabel}:</span>{" "}
+            <span className="font-semibold text-foreground">{pf?.dateLabel || "Date"}:</span>{" "}
             {enrollment.batchDateRangeLabel}
           </span>
         </li>
-        <li className="flex gap-2 text-muted">
-          <span className="mt-0.5 shrink-0 text-primary" aria-hidden>
-            📚
-          </span>
-          <span>
-            <span className="font-semibold text-foreground">{pf.subjectsLabel}:</span> {subjectsText}
-          </span>
-        </li>
+        {subjectsText !== "—" ? (
+          <li className="flex gap-2 text-muted">
+            <span className="mt-0.5 shrink-0 text-primary" aria-hidden>
+              📚
+            </span>
+            <span>
+              <span className="font-semibold text-foreground">{pf?.subjectsLabel || "Subjects"}:</span> {subjectsText}
+            </span>
+          </li>
+        ) : null}
       </ul>
 
       <div className="mt-6 flex min-h-[52px] items-center justify-between gap-3 rounded-2xl border border-border-soft bg-surface-subtle/70 px-4 py-3">
