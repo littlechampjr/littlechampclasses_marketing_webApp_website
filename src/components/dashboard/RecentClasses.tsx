@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { fetchRecordings, type ClassRecording } from "@/lib/api/learn";
 import { RecordingCard } from "./RecordingCard";
 
-const SHOW = 3;
+const SHOW = 6;
 
 /** The newest recordings and notes of the selected batch, with a link to the full library. */
 export function RecentClasses({ token, batchId }: { token: string; batchId: string }) {

@@ -178,7 +178,7 @@ function SignedInHome({
 
       {hasPurchases ? (
         <div className="mx-auto mt-12 w-full max-w-6xl px-4 sm:px-6">
-          <CoursePurchaseBannerSection bleed={false} />
+          <CoursePurchaseBannerSection bleed={false} ownedCourseIds={learnerDash?.enrollments.map((e) => e.courseId) ?? []} />
         </div>
       ) : (
         <>

@@ -139,44 +139,13 @@ export function PremiumLearnerDashboard({
       </div>
 
       <section className="mt-8" aria-labelledby="your-classes-heading">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="your-classes-heading" className="font-display text-xl font-bold text-foreground">
-            Your classes
-          </h2>
-        </div>
-        <p className="mt-1 text-sm text-muted">
-          {data.todaySessions.length > 0
-            ? "Today’s schedule for the batch you selected."
-            : "When there’s no class today, we show the next sessions in the next 7 days."}
-        </p>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {loading ? (
-            <>
-              <Skeleton active paragraph={{ rows: 3 }} className="rounded-2xl border border-border-soft bg-card p-4" />
-              <Skeleton active paragraph={{ rows: 3 }} className="rounded-2xl border border-border-soft bg-card p-4" />
-            </>
-          ) : data.todaySessions.length > 0 ? (
-            data.todaySessions.map((session) => (
-              <LearnerClassCard key={session.id} session={session} mode="today" status={statuses[session.id]} />
-            ))
-          ) : data.upcomingSessions.length > 0 ? (
-            data.upcomingSessions.map((session) => (
-              <LearnerClassCard key={session.id} session={session} mode="upcoming" status={statuses[session.id]} />
-            ))
-          ) : (
-            <div className="col-span-full rounded-2xl border border-dashed border-border-soft bg-surface-subtle/60 px-6 py-14 text-center dark:bg-card">
-              <p className="font-display text-lg font-semibold text-foreground">No classes in the next week</p>
-              <p className="mx-auto mt-2 max-w-md text-sm text-muted">
-                There&apos;s nothing on the calendar for this batch in the next 7 days. Check the full weekly
-                schedule or pick another enrolled program above.
-              </p>
-              <Button type="primary" className="mt-6 !rounded-xl" onClick={openScheduleDrawer}>
-                Open weekly schedule
-              </Button>
-            </div>
-          )}
-        </div>
+        <NextSevenDays
+          loading={loading}
+          sessions={[...data.todaySessions, ...data.upcomingSessions]}
+          todayYmd={data.weekHints.todayYmd}
+          statuses={statuses}
+          onOpenTimetable={openScheduleDrawer}
+        />
 
         {batchId ? <RecentClasses token={token} batchId={batchId} /> : null}
 
@@ -409,7 +378,7 @@ function LearnerClassCard({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {whenBadge}
-            <span className="inline-flex items-center rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-semibold text-sky-700">
+            <span className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1", subjectTone(session.subject))}>
               {session.subject}
             </span>
           </div>
@@ -443,3 +412,125 @@ function LearnerClassCard({
     </article>
   );
 }
+
+const SUBJECT_TONE: Record<string, string> = {
+  maths: "bg-orange-50 text-orange-700 ring-orange-200",
+  mathematics: "bg-orange-50 text-orange-700 ring-orange-200",
+  science: "bg-sky-50 text-sky-700 ring-sky-200",
+  english: "bg-violet-50 text-violet-700 ring-violet-200",
+  "social studies": "bg-emerald-50 text-emerald-700 ring-emerald-200",
+  sst: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+};
+const subjectTone = (s: string) => SUBJECT_TONE[s.trim().toLowerCase()] ?? "bg-slate-50 text-slate-700 ring-slate-200";
+
+/** The next seven days of the selected batch, grouped by day, filterable by subject. */
+function NextSevenDays({
+  loading,
+  sessions,
+  statuses,
+  todayYmd,
+  onOpenTimetable,
+}: {
+  loading: boolean;
+  sessions: ApiLearnerClassSession[];
+  todayYmd: string;
+  statuses: Record<string, LiveClassStatus>;
+  onOpenTimetable: () => void;
+}) {
+  const [subject, setSubject] = useState<string | null>(null);
+  const subjects = useMemo(() => [...new Set(sessions.map((s) => s.subject).filter(Boolean))].sort(), [sessions]);
+  const active = subject && subjects.includes(subject) ? subject : null;
+  const days = useMemo(() => {
+    const shown = active ? sessions.filter((s) => s.subject === active) : sessions;
+    const map = new Map<string, { label: string; isToday: boolean; isTomorrow: boolean; items: ApiLearnerClassSession[] }>();
+    for (const s of shown) {
+      const d = map.get(s.scheduleDateYmd) ?? {
+        label: s.dayLabel,
+        isToday: s.scheduleDateYmd === todayYmd,
+        isTomorrow: s.isTomorrow,
+        items: [],
+      };
+      d.items.push(s);
+      map.set(s.scheduleDateYmd, d);
+    }
+    return [...map.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([ymd, d]) => ({ ymd, ...d }));
+  }, [sessions, active, todayYmd]);
+
+  return (
+    <section className="mt-8" aria-labelledby="next-days-heading">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="next-days-heading" className="font-display text-xl font-bold text-foreground">
+            Next 7 days
+          </h2>
+          <p className="mt-1 text-sm text-muted">
+            {sessions.length > 0
+              ? `${sessions.length} live ${sessions.length === 1 ? "class" : "classes"} coming up. Join from here at class time.`
+              : "Your upcoming live classes appear here."}
+          </p>
+        </div>
+        <button type="button" onClick={onOpenTimetable} className="text-sm font-bold text-primary hover:underline">
+          Full timetable →
+        </button>
+      </div>
+
+      {subjects.length > 1 ? (
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter by subject">
+          {[null, ...subjects].map((s) => (
+            <button
+              key={s ?? "all"}
+              type="button"
+              onClick={() => setSubject(s)}
+              aria-pressed={active === s}
+              className={cn(
+                "rounded-full px-4 py-1.5 text-sm font-bold ring-1 transition",
+                active === s ? "bg-slate-950 text-white ring-slate-950" : "bg-white text-slate-700 ring-slate-200 hover:ring-slate-300",
+              )}
+            >
+              {s ?? "All subjects"}
+            </button>
+          ))}
+        </div>
+      ) : null}
+
+      <div className="mt-6 space-y-8">
+        {loading ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Skeleton active paragraph={{ rows: 3 }} className="rounded-2xl border border-border-soft bg-card p-4" />
+            <Skeleton active paragraph={{ rows: 3 }} className="rounded-2xl border border-border-soft bg-card p-4" />
+          </div>
+        ) : days.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-border-soft bg-surface-subtle/60 px-6 py-12 text-center">
+            <p className="font-display text-lg font-semibold text-foreground">No classes in the next 7 days</p>
+            <p className="mx-auto mt-2 max-w-md text-sm text-muted">Open the full timetable to see other weeks.</p>
+          </div>
+        ) : (
+          days.map((d) => (
+            <div key={d.ymd}>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-extrabold text-slate-900">{d.label}</span>
+                {d.isToday ? (
+                  <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-800">Today</span>
+                ) : d.isTomorrow ? (
+                  <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[11px] font-bold text-amber-900">Tomorrow</span>
+                ) : null}
+                <span className="h-px flex-1 bg-slate-200" aria-hidden />
+                <span className="text-xs font-semibold text-slate-500">
+                  {d.items.length} {d.items.length === 1 ? "class" : "classes"}
+                </span>
+              </div>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                {d.items.map((s) => (
+                  <LearnerClassCard key={s.id} session={s} mode={d.isToday ? "today" : "upcoming"} status={statuses[s.id]} />
+                ))}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </section>
+  );
+}
+
