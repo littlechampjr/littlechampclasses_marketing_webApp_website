@@ -1,19 +1,16 @@
 "use client";
 
 import {
-  BarChartOutlined,
   CalendarOutlined,
   ClockCircleOutlined,
   LeftOutlined,
   PaperClipOutlined,
   RightOutlined,
-  RocketOutlined,
 } from "@ant-design/icons";
 import { Button, Drawer, Select, Skeleton, Space } from "antd";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
-import { CoursePurchaseBannerSection } from "@/components/course-purchase/CoursePurchaseBannerSection";
 import { useBatchWeekSchedule } from "@/hooks/useBatchWeekSchedule";
 import { useLiveStatuses } from "@/hooks/useLiveStatuses";
 import { useNow } from "@/hooks/useNow";
@@ -105,13 +102,13 @@ export function PremiumLearnerDashboard({
   }, []);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
             Your learning hub
-          </h1>
-          <p className="mt-1 text-sm text-muted">
+          </h2>
+          <p className="mt-1 text-sm text-slate-500">
             Pick a program batch to see today&apos;s live plan and your week at a glance.
           </p>
         </div>
@@ -141,7 +138,7 @@ export function PremiumLearnerDashboard({
         />
       </div>
 
-      <section className="mt-12" aria-labelledby="your-classes-heading">
+      <section className="mt-8" aria-labelledby="your-classes-heading">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 id="your-classes-heading" className="font-display text-xl font-bold text-foreground">
             Your classes
@@ -183,22 +180,6 @@ export function PremiumLearnerDashboard({
 
         {batchId ? <RecentClasses token={token} batchId={batchId} /> : null}
 
-        <nav aria-label="More for your child" className="mt-12 grid gap-4 sm:grid-cols-2">
-          <QuickLink
-            href="/report-card"
-            icon={<BarChartOutlined />}
-            title="Weekly report card"
-            text="Quizzes, attendance and learning time, week by week."
-            tone="sky"
-          />
-          <QuickLink
-            href="/fun-zone"
-            icon={<RocketOutlined />}
-            title="Fun Zone"
-            text="Quick Bites videos, Wonder of the Day and today's challenge."
-            tone="orange"
-          />
-        </nav>
 
         <div className="mt-8 flex flex-col items-center gap-6 sm:mt-10">
           <Link
@@ -216,10 +197,6 @@ export function PremiumLearnerDashboard({
               unoptimized
             />
           </div> */}
-        </div>
-
-        <div className="mt-10 w-full sm:mt-12">
-          <CoursePurchaseBannerSection bleed={false} />
         </div>
       </section>
 
@@ -325,48 +302,6 @@ export function PremiumLearnerDashboard({
         </div>
       </Drawer>
     </div>
-  );
-}
-
-function QuickLink({
-  href,
-  icon,
-  title,
-  text,
-  tone,
-}: {
-  href: string;
-  icon: React.ReactNode;
-  title: string;
-  text: string;
-  tone: "sky" | "orange";
-}) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        "group flex items-center gap-4 rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:shadow-md sm:p-5",
-        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-        tone === "sky"
-          ? "border-sky-200 bg-gradient-to-br from-sky-50 to-card dark:border-sky-900/50 dark:from-sky-950/40"
-          : "border-orange-200 bg-gradient-to-br from-orange-50 to-card dark:border-orange-900/50 dark:from-orange-950/40",
-      )}
-    >
-      <span
-        aria-hidden
-        className={cn(
-          "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-xl text-white",
-          tone === "sky" ? "bg-sky-500" : "bg-primary",
-        )}
-      >
-        {icon}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block font-display text-base font-extrabold text-foreground">{title}</span>
-        <span className="mt-0.5 block text-sm text-muted">{text}</span>
-      </span>
-      <RightOutlined className="text-muted transition group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
-    </Link>
   );
 }
 

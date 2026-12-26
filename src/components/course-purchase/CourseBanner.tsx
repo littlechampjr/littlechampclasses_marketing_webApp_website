@@ -75,10 +75,12 @@ export function CourseBanner({ slides }: { slides: CourseBannerSlide[] }) {
 
   return (
     <section
-      className="border-b border-neutral-900 bg-[#09090b] text-white"
+      className="relative overflow-hidden border-b border-slate-900 bg-slate-950 text-white"
       aria-label="Premium programs"
     >
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
+      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="text-center">
           <p className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             <span className="text-amber-400/95" aria-hidden>

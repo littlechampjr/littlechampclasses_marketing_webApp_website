@@ -1,5 +1,4 @@
 import { CoursePurchaseBannerSection } from "@/components/course-purchase/CoursePurchaseBannerSection";
-import { CTABand } from "@/components/home/CTABand";
 import { CuriousHero } from "@/components/home/CuriousHero";
 import { FacultyCarousel } from "@/components/home/FacultyCarousel";
 import { FAQ } from "@/components/home/FAQ";
@@ -28,7 +27,6 @@ export function MarketingHomeSections() {
       <FacultyCarousel />
       <FAQ />
       <MobileAppBanner />
-      <CTABand />
     </>
   );
 }

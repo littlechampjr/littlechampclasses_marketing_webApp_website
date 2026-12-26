@@ -69,7 +69,7 @@ export function CuriousHero() {
             </span>
             Live online classes · Class 1 to 8
           </span>
-          <h1 className="mt-5 font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-slate-950 sm:text-6xl lg:text-[4.1rem]">
+          <h1 className="mt-5 font-display text-[2.2rem] font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.35rem]">
             The Ultimate Playground for{" "}
             <span className="relative whitespace-nowrap text-orange-500">
               Active Brains
@@ -83,7 +83,7 @@ export function CuriousHero() {
               </svg>
             </span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Joyful live classes in Maths, Science and English where every child speaks, asks and
             practises — with recordings, daily challenges and a weekly report card for parents.
           </p>

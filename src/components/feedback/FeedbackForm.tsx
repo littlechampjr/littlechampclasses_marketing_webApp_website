@@ -241,7 +241,7 @@ export function FeedbackForm() {
 
       <div className="rounded-2xl border border-foreground/10 bg-card/60 p-6 shadow-sm sm:p-8">
         <h3 className="font-display text-lg font-bold text-foreground">Help us improve</h3>
-        <p className="mt-1 text-sm text-muted">Answer whichever questions you'd like. All optional.</p>
+        <p className="mt-1 text-sm text-muted">Answer whichever questions you&apos;d like. All optional.</p>
         <div className="mt-5 space-y-5">
           {QUESTIONS.map((q) => (
             <TextArea

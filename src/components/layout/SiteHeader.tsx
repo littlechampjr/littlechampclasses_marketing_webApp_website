@@ -295,9 +295,9 @@ export function SiteHeader() {
           ) : (
             <Link
               href="/login"
-              className="inline-flex h-10 items-center rounded-full bg-orange-500 px-4 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 sm:px-5"
+              className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-orange-500 px-4 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 sm:px-5"
             >
-              Login / Register
+              Login<span className="hidden sm:inline">&nbsp;/ Register</span>
             </Link>
           )}
           <button

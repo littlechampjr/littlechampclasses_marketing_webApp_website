@@ -3,83 +3,19 @@
 import { Skeleton } from "antd";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { PremiumLearnerDashboard } from "@/components/dashboard/PremiumLearnerDashboard";
-import { MarketingHomeSections } from "@/components/home/MarketingHomeSections";
+import { CoursePurchaseBannerSection } from "@/components/course-purchase/CoursePurchaseBannerSection";
+import { LearnerFunStrip, LearnerHero, SectionTitle, useFunZone } from "@/components/dashboard/LearnerHome";
+import { FacultyCarousel } from "@/components/home/FacultyCarousel";
+import { FAQ } from "@/components/home/FAQ";
+import { FeaturedPrograms } from "@/components/home/FeaturedPrograms";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { LiveClassShowcase } from "@/components/home/LiveClassShowcase";
 import { useLearnerDashboard } from "@/hooks/useLearnerDashboard";
+import { useNow } from "@/hooks/useNow";
 import { useAuth } from "@/providers/AuthProvider";
 import { useBookDemoFlow } from "@/providers/BookDemoFlowProvider";
-
-const QUICK_LINKS = [
-  { href: "/class-videos", icon: "🎬", label: "Class videos", hint: "Recordings & notes" },
-  { href: "/report-card", icon: "📊", label: "Report card", hint: "This week's progress" },
-  { href: "/fun-zone", icon: "🚀", label: "Fun Zone", hint: "Videos & daily challenge" },
-  { href: "/tests", icon: "📝", label: "Practice tests", hint: "Quick revision" },
-] as const;
-
-function LearnerWelcome({
-  user,
-  enrolled,
-  onBookDemo,
-}: {
-  user: { childName?: string; phoneNational10: string };
-  enrolled: boolean;
-  onBookDemo: () => void;
-}) {
-  const name = user.childName?.trim() || "Champ";
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  return (
-    <section className="px-4 pt-6 sm:px-6 sm:pt-8">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-slate-950 px-6 py-7 text-white sm:px-9 sm:py-9">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-orange-500/40 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-sky-500/25 blur-3xl"
-        />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-orange-300">{greeting} 👋</p>
-            <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Hi {name}, ready to learn?</h1>
-            <p className="mt-2 max-w-xl text-sm text-slate-300 sm:text-base">
-              {enrolled
-                ? "Your live classes, recordings and weekly progress are all here."
-                : "Start with a live demo class, explore the Fun Zone and try a practice test."}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onBookDemo}
-            className="inline-flex h-11 shrink-0 items-center justify-center self-start rounded-full bg-orange-500 px-6 text-sm font-bold text-white shadow-[0_10px_30px_-10px_rgba(249,115,22,0.9)] transition hover:bg-orange-600 lg:self-auto"
-          >
-            {enrolled ? "Book another demo" : "Book a demo class"}
-          </button>
-        </div>
-        <ul className="relative mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {QUICK_LINKS.map((q) => (
-            <li key={q.href}>
-              <Link
-                href={q.href}
-                className="group flex items-center gap-3 rounded-2xl bg-white/[0.07] p-3.5 text-white ring-1 ring-white/10 transition hover:bg-white/[0.12] hover:text-white"
-              >
-                <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lg">
-                  {q.icon}
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-bold text-white">{q.label}</span>
-                  <span className="block truncate text-xs text-slate-400">{q.hint}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 export function DashboardClient() {
   const router = useRouter();
@@ -156,32 +92,103 @@ export function DashboardClient() {
     );
   }
 
+  return (
+    <SignedInHome
+      token={token}
+      childName={user.childName}
+      learnerDash={learnerDash}
+      learnerLoading={learnerLoading}
+      requestBatchId={requestBatchId}
+      setRequestBatchId={setRequestBatchId}
+      refetchLearner={refetchLearner}
+      onBookDemo={onBookDemo}
+    />
+  );
+}
+
+function SignedInHome({
+  token,
+  childName,
+  learnerDash,
+  learnerLoading,
+  requestBatchId,
+  setRequestBatchId,
+  refetchLearner,
+  onBookDemo,
+}: {
+  token: string;
+  childName?: string;
+  learnerDash: ReturnType<typeof useLearnerDashboard>["data"];
+  learnerLoading: boolean;
+  requestBatchId: string | undefined;
+  setRequestBatchId: (id: string) => void;
+  refetchLearner: () => void;
+  onBookDemo: () => void;
+}) {
+  const fun = useFunZone(token);
   const hasPurchases = learnerDash?.hasPurchases ?? false;
-
-  if (!hasPurchases) {
+  const now = useNow(60_000);
+  const nextSession = useMemo(() => {
+    if (!learnerDash) return null;
+    const notOver = (s: { startsAt: string; durationMinutes: number }) =>
+      new Date(s.startsAt).getTime() + s.durationMinutes * 60_000 > now;
     return (
-      <div>
-        <LearnerWelcome user={user} enrolled={false} onBookDemo={onBookDemo} />
-        <MarketingHomeSections />
-      </div>
+      learnerDash.todaySessions.find(notOver) ?? learnerDash.upcomingSessions.find(notOver) ?? null
     );
-  }
-
-  if (!learnerDash) {
-    return null;
-  }
+  }, [learnerDash, now]);
 
   return (
-    <div>
-      <LearnerWelcome user={user} enrolled onBookDemo={onBookDemo} />
-      <PremiumLearnerDashboard
+    <div className="pb-6">
+      <LearnerHero
         token={token}
-        data={learnerDash}
-        loading={learnerLoading}
-        requestBatchId={requestBatchId}
-        onBatchChange={(id) => setRequestBatchId(id)}
-        onRefetch={refetchLearner}
+        childName={childName}
+        enrolled={hasPurchases}
+        nextSession={nextSession}
+        streak={fun.data?.streak ?? null}
+        onBookDemo={onBookDemo}
       />
+
+      {hasPurchases && learnerDash ? (
+        <PremiumLearnerDashboard
+          token={token}
+          data={learnerDash}
+          loading={learnerLoading}
+          requestBatchId={requestBatchId}
+          onBatchChange={(id) => setRequestBatchId(id)}
+          onRefetch={refetchLearner}
+        />
+      ) : null}
+
+      {fun.failed ? null : (
+        <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12">
+          <SectionTitle
+            title="Play & learn today"
+            text="A few minutes a day keeps the streak alive."
+            action={
+              <Link href="/fun-zone" className="text-sm font-bold text-orange-600 hover:text-orange-700">
+                Open Fun Zone →
+              </Link>
+            }
+          />
+          <div className="mt-5">
+            <LearnerFunStrip data={fun.data} />
+          </div>
+        </section>
+      )}
+
+      {hasPurchases ? (
+        <div className="mx-auto mt-12 w-full max-w-6xl px-4 sm:px-6">
+          <CoursePurchaseBannerSection bleed={false} />
+        </div>
+      ) : (
+        <>
+          <FeaturedPrograms />
+          <LiveClassShowcase />
+          <HowItWorks />
+          <FacultyCarousel />
+          <FAQ />
+        </>
+      )}
     </div>
   );
 }
