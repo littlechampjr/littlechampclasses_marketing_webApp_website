@@ -130,7 +130,7 @@ function AccountMenu({ name, onLogout }: { name: string; onLogout: () => void })
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-500 font-display text-sm font-extrabold text-white">
           {name.charAt(0).toUpperCase()}
         </span>
-        <span className="hidden max-w-[7rem] truncate xl:inline">{name}</span>
+        <span className="hidden max-w-[7rem] truncate 2xl:inline">{name}</span>
         <Chevron open={open} />
       </button>
       {open ? (
@@ -206,7 +206,7 @@ export function SiteHeader() {
 
   const linkClass = (href: string) =>
     cn(
-      "rounded-lg px-3 py-2 text-[0.94rem] font-semibold transition",
+      "whitespace-nowrap rounded-lg px-3 py-2 text-[0.94rem] font-semibold transition",
       pathname === href ? "text-orange-600" : "text-slate-700 hover:text-slate-950",
     );
 
@@ -219,7 +219,7 @@ export function SiteHeader() {
         scrolled ? "border-slate-200/80 shadow-[0_6px_24px_-16px_rgba(15,23,42,0.35)]" : "border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-6 px-4 sm:px-6 lg:h-[72px] lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1180px] items-center gap-4 px-4 sm:px-6 lg:h-[72px] lg:px-8">
         <Logo />
 
         <nav aria-label="Main" className="hidden flex-1 items-center gap-1 lg:flex">
@@ -230,7 +230,7 @@ export function SiteHeader() {
               aria-haspopup="true"
               onClick={() => setCoursesOpen((v) => !v)}
               className={cn(
-                "flex items-center gap-1 rounded-lg px-3 py-2 text-[0.94rem] font-semibold transition",
+                "flex items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 text-[0.94rem] font-semibold transition",
                 coursesOpen || pathname.startsWith("/programs") ? "text-orange-600" : "text-slate-700 hover:text-slate-950",
               )}
             >
@@ -273,7 +273,7 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <a
             href={phoneHref}
-            className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 xl:flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 xl:flex"
           >
             <PhoneIcon className="h-4 w-4 text-orange-500" />
             {formatIndianMobileDisplay(site.counsellorPhoneNational10)}
@@ -284,7 +284,7 @@ export function SiteHeader() {
             <>
               <Link
                 href="/dashboard"
-                className="hidden h-10 items-center rounded-full bg-orange-500 px-5 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 sm:inline-flex"
+                className="hidden h-10 items-center whitespace-nowrap rounded-full bg-orange-500 px-5 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)] transition hover:bg-orange-600 sm:inline-flex"
               >
                 My classes
               </Link>
@@ -375,12 +375,15 @@ export function SiteHeader() {
           {!signedIn ? (
             <ul className="mt-4 space-y-1 border-t border-slate-100 pt-4">
               {[
-                { label: "🚀 Fun Zone", href: "/fun-zone" },
-                { label: "📝 Practice tests", href: "/tests" },
-                { label: "✉️ Contact us", href: "/contact" },
+                { icon: "🚀", label: "Fun Zone", href: "/fun-zone" },
+                { icon: "📝", label: "Practice tests", href: "/tests" },
+                { icon: "✉️", label: "Contact us", href: "/contact" },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="block rounded-xl px-3 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+                  <Link href={l.href} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+                    <span aria-hidden className="w-5 text-center">
+                      {l.icon}
+                    </span>
                     {l.label}
                   </Link>
                 </li>

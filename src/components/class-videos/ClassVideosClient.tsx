@@ -71,11 +71,11 @@ function Library({ token }: { token: string }) {
   const subjects = data?.subjects ?? [];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:px-8 sm:py-12">
       <Link href="/dashboard" className="text-sm font-semibold text-primary hover:underline">
         ← Dashboard
       </Link>
-      <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-foreground">Class videos</h1>
+      <h1 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight text-foreground sm:text-[2.5rem]">Class videos</h1>
       <p className="mt-1 max-w-2xl text-sm text-muted">
         Every live class your child had, with the recording and the teacher&apos;s notes. Great for revision before a test.
       </p>

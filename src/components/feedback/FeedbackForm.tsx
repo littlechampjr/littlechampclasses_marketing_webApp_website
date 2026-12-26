@@ -87,7 +87,7 @@ function fireConfetti() {
 }
 
 export function FeedbackForm() {
-  const { user, token } = useAuth();
+  const { user, token, loading: authLoading } = useAuth();
   const [state, setState] = useState<FormState>(EMPTY);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -97,12 +97,19 @@ export function FeedbackForm() {
   // Hydrate from auth + localStorage draft. Auth prefill wins over an empty draft;
   // a draft typed by the user wins over auth (so users can edit pre-filled values).
   useEffect(() => {
-    if (hydrated.current) return;
+    // Wait for the session to load, otherwise the account prefill is skipped for signed-in users.
+    if (hydrated.current || authLoading) return;
     hydrated.current = true;
     let draft: Partial<FormState> = {};
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
-      if (raw) draft = JSON.parse(raw) as Partial<FormState>;
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<FormState>;
+        // Empty draft fields must not wipe out the account prefill.
+        draft = Object.fromEntries(
+          Object.entries(parsed).filter(([, v]) => v !== "" && v !== null && v !== undefined),
+        ) as Partial<FormState>;
+      }
     } catch {
       // ignore corrupt draft
     }
@@ -112,7 +119,7 @@ export function FeedbackForm() {
         : {};
       return { ...prev, ...fromAuth, ...draft };
     });
-  }, [user]);
+  }, [user, authLoading]);
 
   // Persist a debounced draft so navigation doesn't lose progress.
   useEffect(() => {

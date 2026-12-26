@@ -17,10 +17,10 @@ export function Section({
   as: Tag = "section",
 }: SectionProps) {
   return (
-    <Tag id={id} className={cn("px-4 py-4 sm:px-6 sm:py-4 lg:py-12", className)}>
+    <Tag id={id} className={cn("px-4 py-10 sm:px-6 lg:px-8 lg:py-14", className)}>
       <div
         className={cn(
-          "mx-auto w-full max-w-6xl",
+          "mx-auto w-full max-w-[1180px]",
           containerClassName,
         )}
       >

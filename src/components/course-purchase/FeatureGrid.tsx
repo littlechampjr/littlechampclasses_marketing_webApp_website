@@ -3,7 +3,7 @@ import type { ApiPurchaseFeatureCard } from "@/lib/api/types";
 export function FeatureGrid({ features }: { features: ApiPurchaseFeatureCard[] }) {
   if (!features.length) return null;
   return (
-    <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
       {features.map((f) => (
         <li
           key={f.title}

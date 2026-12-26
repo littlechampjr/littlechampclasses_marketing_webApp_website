@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SectionHeading } from "@/components/home/SectionHeading";
+import { formatIndianMobileDisplay } from "@/lib/phoneDisplay";
 import { site } from "@/lib/site-config";
 import { cn } from "@/lib/cn";
 
@@ -36,7 +37,7 @@ export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+    <section id="faq" className="px-4 pb-20 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-10">
       <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[0.9fr_1.3fr]">
         <div>
           <SectionHeading
@@ -54,7 +55,7 @@ export function FAQ() {
             </span>
             <span>
               <span className="block text-xs text-slate-500">Call or WhatsApp</span>
-              <span className="block font-display text-lg font-extrabold text-slate-900">+91 {site.counsellorPhoneNational10.replace(/(\d{5})(\d{5})/, "$1 $2")}</span>
+              <span className="block font-display text-lg font-extrabold text-slate-900">{formatIndianMobileDisplay(site.counsellorPhoneNational10)}</span>
             </span>
           </a>
         </div>

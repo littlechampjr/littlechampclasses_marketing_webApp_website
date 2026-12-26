@@ -102,7 +102,7 @@ export function LearnerHero({
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   return (
     <section className="px-4 pt-6 sm:px-6 sm:pt-8">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[28px] bg-[#070b1a] px-6 py-7 text-white shadow-[0_30px_80px_-40px_rgba(15,23,42,0.9)] sm:px-9 sm:py-9">
+      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-[#070b1a] px-6 py-7 text-white shadow-[0_30px_80px_-40px_rgba(15,23,42,0.9)] sm:px-9 sm:py-9">
         <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-orange-500/35 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-sky-500/20 blur-3xl" />
         <div className="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
@@ -115,7 +115,7 @@ export function LearnerHero({
                 </span>
               ) : null}
             </div>
-            <h1 className="mt-1 font-display text-[1.75rem] font-extrabold tracking-tight sm:text-[2rem]">Hi {name}, ready to learn?</h1>
+            <h1 className="mt-1 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.5rem]">Hi {name}, ready to learn?</h1>
             <p className="mt-2 text-sm text-slate-300 sm:text-base">
               {enrolled
                 ? "Your live classes, recordings and weekly progress are all in one place."

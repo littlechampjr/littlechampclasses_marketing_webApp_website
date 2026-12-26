@@ -21,13 +21,14 @@ export function CourseDetails({ course, className }: Props) {
     <div className={cn("space-y-12", className)}>
       <header className="overflow-hidden rounded-3xl border border-border-soft bg-card shadow-[0_20px_50px_-32px_rgba(0,0,0,0.18)] dark:shadow-black/35">
         <div className="flex flex-col gap-5 p-5 sm:flex-col sm:gap-8 sm:p-8">
-          <div className="relative mx-auto h-[304px] w-full shrink-0 rounded-2xl bg-surface-subtle sm:mx-0 sm:h-[340px]]">
+          <div className="relative aspect-[2/1] w-full shrink-0 overflow-hidden rounded-2xl bg-surface-subtle">
             <Image
               src={thumb}
               alt=""
               fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 680px"
               className="rounded-2xl object-cover"
-              // sizes="176px"
             />
           </div>
           <div className="min-w-0 flex-1 pt-2">
@@ -48,10 +49,10 @@ export function CourseDetails({ course, className }: Props) {
       </header>
 
       <section>
-        <h2 className="text-center font-display text-xl font-bold text-foreground sm:text-2xl">
+        <h2 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
           Course features
         </h2>
-        <div className="mt-6 flex flex-wrap justify-center gap-2 px-4">
+        <div className="mt-5 flex flex-wrap gap-2">
           {pf.subjects.map((s) => (
             <span
               key={s}
@@ -68,20 +69,20 @@ export function CourseDetails({ course, className }: Props) {
       </section>
 
       <section className="rounded-3xl border border-border-soft bg-card p-6 sm:p-8">
-        <h2 className="text-center font-display text-xl font-bold text-foreground sm:text-2xl">
+        <h2 className="font-display text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
           Full course details
         </h2>
 
         <div className="mt-8 border-t border-border-soft pt-8">
-          <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
+          <h3 className="flex items-start gap-2 text-lg font-bold text-foreground">
             <span aria-hidden className="text-xl">
               🕐
             </span>
             {pf.scheduleHeading}
           </h3>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-3 space-y-2 ps-9">
             {pf.scheduleBullets.map((b) => (
-              <li key={b} className="flex gap-2 text-sm text-foreground/90">
+              <li key={b} className="flex gap-2 text-sm leading-relaxed text-foreground/90">
                 <span className="text-emerald-600 dark:text-emerald-400">✓</span>
                 {b}
               </li>

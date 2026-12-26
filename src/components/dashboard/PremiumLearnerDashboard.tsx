@@ -102,7 +102,7 @@ export function PremiumLearnerDashboard({
   }, []);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12">
+    <div className="mx-auto max-w-[1180px] px-4 pt-10 sm:px-6 lg:px-8 sm:pt-12">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">

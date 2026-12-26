@@ -257,12 +257,12 @@ export function CoursePurchasePageClient({ initialCourse }: { initialCourse: Api
   const couponCatalogEmpty = Boolean(token && couponMeta.loaded && couponMeta.empty);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
+    <div className="mx-auto max-w-[1180px] px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24 lg:pt-10">
       <div className="mb-10 flex justify-between gap-6">
         <button
           type="button"
           className="text-sm font-semibold text-muted underline-offset-2 hover:text-foreground hover:underline"
-          onClick={() => router.back()}
+          onClick={() => (window.history.length > 1 ? router.back() : router.push("/#programs"))}
         >
           ← Back
         </button>

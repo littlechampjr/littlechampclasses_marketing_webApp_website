@@ -113,7 +113,7 @@ export function CuriousHero() {
           <MentorRow />
         </div>
 
-        <div className="relative mx-auto w-full max-w-[540px]">
+        <div className="relative mx-auto w-[calc(100%-1.5rem)] max-w-[540px] sm:w-full">
           <div aria-hidden className="absolute -inset-4 rotate-3 rounded-[44px] bg-gradient-to-br from-orange-400 to-amber-300 opacity-90" />
           <div className="relative aspect-[1/1] overflow-hidden rounded-[40px] bg-orange-50 shadow-[0_40px_80px_-30px_rgba(15,23,42,0.45)] ring-8 ring-white">
             <Image

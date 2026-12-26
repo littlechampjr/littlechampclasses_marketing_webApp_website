@@ -35,7 +35,7 @@ export function LearnerGate({
 
   if (loading || needsProfile) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 lg:px-8">
         <Skeleton active paragraph={{ rows: 6 }} />
       </div>
     );
@@ -48,7 +48,7 @@ export function LearnerGate({
           <div aria-hidden className="pointer-events-none absolute -bottom-28 -right-20 h-80 w-80 rounded-full bg-orange-500/25 blur-3xl" />
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">Members only</p>
-            <h1 className="mt-3 font-display text-[1.75rem] font-extrabold tracking-tight sm:text-[2rem]">{title}</h1>
+            <h1 className="mt-3 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.5rem]">{title}</h1>
             <p className="mx-auto mt-3 max-w-md text-slate-300">
               Log in with your mobile number to open {title}. New here? Creating an account is free and takes a minute.
             </p>

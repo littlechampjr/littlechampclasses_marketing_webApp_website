@@ -66,7 +66,7 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <p>Made with ❤️ in India for curious kids</p>
+          <p>Made with ❤️{" "}in India for curious kids</p>
         </div>
       </div>
     </footer>

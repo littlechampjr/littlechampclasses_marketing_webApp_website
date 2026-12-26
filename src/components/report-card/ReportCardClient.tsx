@@ -77,7 +77,7 @@ function Report({ token, user }: { token: string; user: ApiUser }) {
       <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <p className="text-sm font-bold uppercase tracking-wider text-accent">Weekly report card</p>
-          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-1 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight text-foreground sm:text-[2.5rem]">
             {childName}&apos;s week
           </h1>
           <p className="mt-1 max-w-xl text-sm text-muted">
@@ -160,7 +160,7 @@ function Report({ token, user }: { token: string; user: ApiUser }) {
 }
 
 function Shell({ children }: { children: ReactNode }) {
-  return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">{children}</div>;
+  return <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:px-8 sm:py-12">{children}</div>;
 }
 
 function WeekButton({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: ReactNode }) {

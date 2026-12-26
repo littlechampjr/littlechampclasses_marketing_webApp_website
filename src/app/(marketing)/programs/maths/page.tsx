@@ -3,6 +3,8 @@ import { ProgramTemplate } from "@/components/programs/ProgramTemplate";
 
 export const metadata: Metadata = {
   title: "Learn Maths",
+  description:
+    "Live online maths classes for Class 1–8 — mental maths, patterns and problem solving taught visually in small batches with Little Champ Junior.",
 };
 
 export default function MathsPage() {
@@ -16,7 +18,7 @@ export default function MathsPage() {
         { minutes: "25–35", title: "Speed quiz", text: "Short on-screen questions with a live class leaderboard." },
         { minutes: "35–45", title: "Explain your way", text: "Children come on stage and explain how they solved it." },
       ]}
-      eyebrow="Program"
+      eyebrow="Programs"
       title="Learn Maths"
       description="Patterns, numbers, and problem-solving introduced through play—so maths feels like discovery, not pressure."
       bullets={[

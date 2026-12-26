@@ -67,7 +67,15 @@ export function ProgramTemplate({
               <span className="mx-2" aria-hidden>
                 /
               </span>
-              <span className="text-slate-300">{eyebrow}</span>
+              <Link href="/#programs" className="text-slate-400 hover:text-white">
+                {eyebrow}
+              </Link>
+              <span className="mx-2" aria-hidden>
+                /
+              </span>
+              <span className="text-slate-300" aria-current="page">
+                {title}
+              </span>
             </nav>
             <h1 className="mt-4 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight sm:text-[2.5rem]">
               <span aria-hidden className="mr-2">

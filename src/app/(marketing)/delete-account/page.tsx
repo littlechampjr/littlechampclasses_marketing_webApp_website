@@ -27,7 +27,7 @@ export default function DeleteAccountPage() {
       <Link href="/" className="text-sm font-medium text-primary hover:underline">
         ← Home
       </Link>
-      <h1 className="mt-6 font-display text-3xl font-extrabold text-foreground sm:text-4xl">Delete your {site.name} account</h1>
+      <h1 className="mt-6 font-display text-[2rem] font-extrabold leading-[1.15] tracking-tight text-foreground sm:text-[2.5rem]">Delete your {site.name} account</h1>
       <p className="mt-3 max-w-2xl text-muted">
         You can delete your account and your child&apos;s data at any time, in any of the three ways below. Deleting is permanent: a deleted
         account cannot be brought back.

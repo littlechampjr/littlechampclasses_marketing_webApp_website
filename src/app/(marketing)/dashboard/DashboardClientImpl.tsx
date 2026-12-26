@@ -14,6 +14,7 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { LiveClassShowcase } from "@/components/home/LiveClassShowcase";
 import { useLearnerDashboard } from "@/hooks/useLearnerDashboard";
 import { useNow } from "@/hooks/useNow";
+import { LearnerGate } from "@/components/common/LearnerGate";
 import { useAuth } from "@/providers/AuthProvider";
 import { useBookDemoFlow } from "@/providers/BookDemoFlowProvider";
 
@@ -38,7 +39,7 @@ export function DashboardClient() {
 
   if (authLoading) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-20 text-center text-muted sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 py-20 text-center text-muted sm:px-6 lg:px-8">
         Loading your profile…
       </div>
     );
@@ -46,7 +47,7 @@ export function DashboardClient() {
 
   if (user && !user.profileComplete) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-20 text-center text-muted sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 py-20 text-center text-muted sm:px-6 lg:px-8">
         Redirecting to complete your profile…
       </div>
     );
@@ -54,22 +55,15 @@ export function DashboardClient() {
 
   if (!user || !token) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-20 sm:px-6">
-        <h1 className="font-display text-2xl font-bold text-foreground">Dashboard</h1>
-        <p className="mt-3 text-muted">Sign in to see your programs and schedule.</p>
-        <Link
-          href="/login"
-          className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl border-2 border-primary px-6 font-bold text-primary hover:bg-primary hover:text-primary-foreground"
-        >
-          Login / Register
-        </Link>
-      </div>
+      <LearnerGate returnTo="/dashboard" title="My classes">
+        {() => null}
+      </LearnerGate>
     );
   }
 
   if (learnerLoading && !learnerDash) {
     return (
-      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 lg:px-8">
         <Skeleton active paragraph={{ rows: 2 }} className="mb-8" />
         <Skeleton active paragraph={{ rows: 6 }} />
       </div>
@@ -78,16 +72,21 @@ export function DashboardClient() {
 
   if (learnerError) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
-        <h1 className="font-display text-xl font-bold text-foreground">Dashboard</h1>
-        <p className="mt-3 text-muted">{learnerError}</p>
-        <button
-          type="button"
-          className="mt-6 text-sm font-bold text-primary"
-          onClick={() => void refetchLearner()}
-        >
-          Retry
-        </button>
+      <div className="mx-auto max-w-[1180px] px-4 py-12 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-dashed border-border-soft bg-surface-subtle/50 px-6 py-12 text-center">
+          <span aria-hidden className="text-4xl">
+            ⚠️
+          </span>
+          <h1 className="mt-3 font-display text-xl font-extrabold text-foreground">We couldn&apos;t load your classes</h1>
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-muted">{learnerError}</p>
+          <button
+            type="button"
+            className="mt-6 inline-flex h-12 items-center justify-center rounded-full border border-border-soft bg-card px-8 text-sm font-bold text-foreground transition hover:border-primary/40"
+            onClick={() => void refetchLearner()}
+          >
+            Try again
+          </button>
+        </div>
       </div>
     );
   }
@@ -160,7 +159,7 @@ function SignedInHome({
       ) : null}
 
       {fun.failed ? null : (
-        <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-12">
+        <section className="mx-auto max-w-[1180px] px-4 pt-10 sm:px-6 lg:px-8 sm:pt-12">
           <SectionTitle
             title="Play & learn today"
             text="A few minutes a day keeps the streak alive."
@@ -177,7 +176,7 @@ function SignedInHome({
       )}
 
       {hasPurchases ? (
-        <div className="mx-auto mt-12 w-full max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto mt-12 w-full max-w-[1180px] px-4 sm:px-6 lg:px-8">
           <CoursePurchaseBannerSection bleed={false} ownedCourseIds={learnerDash?.enrollments.map((e) => e.courseId) ?? []} />
         </div>
       ) : (

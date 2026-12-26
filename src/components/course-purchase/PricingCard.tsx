@@ -128,52 +128,48 @@ export function PricingCard(props: PricingCardProps) {
       </div>
 
       <div className="mt-5 rounded-2xl border border-dashed border-border-soft bg-surface-subtle/50 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-foreground">Apply code / coupon</p>
-            <input
-              type="text"
-              value={couponInput}
-              onChange={(e) => onCouponInput(e.target.value)}
-              placeholder="Enter code"
-              className="mt-2 w-full rounded-xl border border-border-soft bg-card px-3 py-2.5 text-sm text-foreground outline-none ring-primary/30 transition focus:ring-2"
-              autoComplete="off"
-              disabled={couponBusy}
-              aria-label="Coupon code"
-            />
-            {validatedCouponLabel ? (
-              <p className="mt-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                {validatedCouponLabel}
-              </p>
-            ) : couponCatalogEmpty ? (
-              <p className="mt-1 text-xs text-muted">No coupons available right now.</p>
-            ) : null}
-            {couponError ? <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{couponError}</p> : null}
-          </div>
-          <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-            <button
-              type="button"
-              onClick={onApplyCoupon}
-              disabled={couponBusy || !couponInput.trim()}
-              className={cn(
-                "h-10 min-w-[88px] rounded-xl px-4 text-sm font-bold transition",
-                couponInput.trim()
-                  ? "bg-primary text-primary-foreground hover:brightness-105"
-                  : "cursor-not-allowed bg-surface-subtle text-muted",
-              )}
-            >
-              {couponBusy ? "…" : "Apply"}
-            </button>
-            <button
-              type="button"
-              onClick={onOpenCoupons}
-              disabled={couponCatalogEmpty}
-              className="text-xs font-semibold text-primary underline-offset-2 hover:underline disabled:pointer-events-none disabled:opacity-40"
-            >
-              View all coupons ›
-            </button>
-          </div>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-foreground">Apply code / coupon</p>
+          <button
+            type="button"
+            onClick={onOpenCoupons}
+            disabled={couponCatalogEmpty}
+            className="text-xs font-semibold text-primary underline-offset-2 hover:underline disabled:pointer-events-none disabled:opacity-40"
+          >
+            View all coupons ›
+          </button>
         </div>
+        <div className="mt-2 flex gap-2">
+          <input
+            type="text"
+            value={couponInput}
+            onChange={(e) => onCouponInput(e.target.value)}
+            placeholder="Enter code"
+            className="h-10 min-w-0 flex-1 rounded-xl border border-border-soft bg-card px-3 text-sm text-foreground outline-none ring-primary/30 transition focus:ring-2"
+            autoComplete="off"
+            disabled={couponBusy}
+            aria-label="Coupon code"
+          />
+          <button
+            type="button"
+            onClick={onApplyCoupon}
+            disabled={couponBusy || !couponInput.trim()}
+            className={cn(
+              "h-10 min-w-[88px] shrink-0 rounded-xl px-4 text-sm font-bold transition",
+              couponInput.trim()
+                ? "bg-primary text-primary-foreground hover:brightness-105"
+                : "cursor-not-allowed bg-surface-subtle text-muted",
+            )}
+          >
+            {couponBusy ? "…" : "Apply"}
+          </button>
+        </div>
+        {validatedCouponLabel ? (
+          <p className="mt-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">{validatedCouponLabel}</p>
+        ) : couponCatalogEmpty ? (
+          <p className="mt-1.5 text-xs text-muted">No coupons available right now.</p>
+        ) : null}
+        {couponError ? <p className="mt-1.5 text-xs text-rose-600 dark:text-rose-400">{couponError}</p> : null}
       </div>
 
       <button
@@ -181,7 +177,7 @@ export function PricingCard(props: PricingCardProps) {
         onClick={onProceed}
         disabled={!canPay || paymentBusy}
         className={cn(
-          "mt-6 flex min-h-[52px] w-full items-center justify-center rounded-2xl font-display text-lg font-extrabold transition",
+          "mt-6 flex h-12 w-full items-center justify-center rounded-full font-display text-base font-extrabold transition",
           "bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-lg shadow-orange-900/25",
           "hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-55",
           "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400",

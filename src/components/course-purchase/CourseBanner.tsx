@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
+import { SectionHeading } from "@/components/home/SectionHeading";
 import { cn } from "@/lib/cn";
 import type { ApiCourse } from "@/lib/api/types";
 
@@ -80,21 +81,8 @@ export function CourseBanner({ slides }: { slides: CourseBannerSlide[] }) {
     >
       <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-sky-500/15 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-        <div className="text-center">
-          <p className="font-display text-[1.75rem] font-extrabold tracking-tight text-white sm:text-[2rem]">
-            <span className="text-amber-400/95" aria-hidden>
-              ❧
-            </span>{" "}
-            <span>{current.eyebrow}</span>{" "}
-            <span className="text-amber-400/95" aria-hidden>
-              ❧
-            </span>
-          </p>
-          <p className="mx-auto mt-2 max-w-2xl text-sm text-neutral-400 sm:text-base">
-            {current.subtitle}
-          </p>
-        </div>
+      <div className="relative mx-auto max-w-[1180px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        <SectionHeading dark eyebrow="Premium program" title={current.eyebrow} text={current.subtitle} />
 
         <div className="mt-10 lg:mt-12" tabIndex={0} onKeyDown={onKeyCarousel} role="region">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-14">
@@ -139,7 +127,7 @@ export function CourseBanner({ slides }: { slides: CourseBannerSlide[] }) {
 
             <div className="flex flex-1 flex-col justify-between gap-8">
               <div className="space-y-5">
-                <MetaRow icon="📺" label="Exclusive Master Course">
+                <MetaRow icon="📺" label="Program">
                   <p className="text-base font-bold text-white sm:text-lg">{current.displayTitle}</p>
                 </MetaRow>
                 <MetaRow icon="📆" label={current.dateLabel}>
@@ -157,18 +145,18 @@ export function CourseBanner({ slides }: { slides: CourseBannerSlide[] }) {
                   href={gotoDetail}
                   prefetch={false}
                   className={cn(
-                    "inline-flex h-[52px] min-h-[52px] w-full flex-1 items-center justify-center rounded-xl",
+                    "inline-flex h-12 w-full items-center justify-center rounded-full sm:flex-1",
                     "bg-gradient-to-br from-orange-500 to-orange-600 text-center font-bold text-white",
                     "shadow-lg shadow-orange-900/35 transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
                   )}
                 >
-                  Enroll Now
+                  Enroll now
                 </Link>
                 <Link
                   href={gotoDetail}
                   prefetch={false}
                   className={cn(
-                    "inline-flex h-[52px] min-h-[52px] w-full flex-1 items-center justify-center rounded-xl",
+                    "inline-flex h-12 w-full items-center justify-center rounded-full sm:flex-1",
                     "bg-[#fdf6eb] font-bold text-orange-700",
                     "transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400",
                   )}
@@ -209,7 +197,7 @@ export function CourseBanner({ slides }: { slides: CourseBannerSlide[] }) {
               type="button"
               onClick={next}
               aria-label="Next program"
-              className="flex h-10 w-12 items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900 transition hover:bg-white"
+              className="flex h-10 w-12 items-center justify-center rounded-xl border border-neutral-700 bg-neutral-950 text-neutral-100 transition hover:border-neutral-600"
             >
               →
             </button>

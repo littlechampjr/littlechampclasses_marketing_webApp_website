@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRightOutlined, ClockCircleOutlined, QuestionCircleOutlined } from "@ant-design/icons";
+import { ArrowRightOutlined, ClockCircleOutlined, QuestionCircleOutlined, TrophyOutlined } from "@ant-design/icons";
 import type { ApiTestListItem } from "@/lib/api/testsTypes";
 import { cn } from "@/lib/cn";
 
@@ -35,19 +35,33 @@ export function TestCard({ test, onStart, disabledStart }: Props) {
     >
       <div>
         <h3 className="font-display text-lg font-bold text-foreground sm:text-xl">{test.title}</h3>
-        <ul className="mt-4 space-y-2.5 text-sm text-muted">
-          <li className="flex items-center gap-2">
+        <ul className="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-foreground/80">
+          <li className="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-3 py-1">
             <QuestionCircleOutlined className="text-primary" />
             {test.questionCount} questions
           </li>
-          <li>Total marks: {test.totalMarks}</li>
-          <li className="flex items-center gap-2">
+          <li className="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-3 py-1">
+            <TrophyOutlined className="text-primary" />
+            {test.totalMarks} marks
+          </li>
+          <li className="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-3 py-1">
             <ClockCircleOutlined className="text-primary" />
             {test.durationMins} mins
           </li>
-          <li>Attempts: {test.attemptsCount.toLocaleString()}</li>
-          <li>Starts: {startLabel}</li>
         </ul>
+        <p className="mt-4 text-sm text-muted">
+          <span className={cn("font-semibold", test.startAt ? "text-foreground/80" : "text-emerald-600 dark:text-emerald-400")}>
+            {test.startAt ? `Starts ${startLabel}` : startLabel}
+          </span>
+          {test.attemptsCount > 0 ? (
+            <>
+              <span aria-hidden className="px-2">
+                ·
+              </span>
+              {test.attemptsCount.toLocaleString("en-IN")} {test.attemptsCount === 1 ? "attempt" : "attempts"}
+            </>
+          ) : null}
+        </p>
       </div>
       <div className="mt-6">
         <button
@@ -55,11 +69,11 @@ export function TestCard({ test, onStart, disabledStart }: Props) {
           disabled={Boolean(disabledStart)}
           onClick={() => onStart(test)}
           className={cn(
-            "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow",
+            "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-4 text-base font-bold text-primary-foreground shadow",
             "transition hover:opacity-90 disabled:pointer-events-none disabled:opacity-50",
           )}
         >
-          Start
+          Start test
           <ArrowRightOutlined className="transition group-hover:translate-x-0.5" />
         </button>
       </div>

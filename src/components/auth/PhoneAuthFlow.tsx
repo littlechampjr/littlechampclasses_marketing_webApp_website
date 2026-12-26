@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Logo } from "@/components/brand/Logo";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useRef, useState } from "react";
@@ -126,17 +126,8 @@ export function PhoneAuthFlow() {
     <div
       className="w-full max-w-[420px] h-full rounded-2xl border border-border-soft bg-card p-6 shadow-xl shadow-foreground/5 sm:p-8"
     >
-      <div className="mb-4 flex items-center justify-center">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border-soft bg-surface-subtle shadow-sm">
-          <Image
-            src={`/playful-little-champ-logo.png?v=${site.playfulLittleChampLogoVersion}`}
-            alt=""
-            width={44}
-            height={44}
-            className="h-9 w-auto object-contain"
-            priority
-          />
-        </span>
+      <div className="mb-5 flex items-center justify-center">
+        <Logo />
       </div>
 
       {step === "phone" ? (

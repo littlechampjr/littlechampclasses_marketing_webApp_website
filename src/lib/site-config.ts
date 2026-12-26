@@ -19,6 +19,18 @@ export const site = {
   counsellorSupportImageSrc: "/counsellor-support.webp",
 } as const;
 
+/** Support hours, reply times and refund window used on Contact, Terms, Privacy and Refund pages. */
+export const legal = {
+  lastUpdated: "27 December 2026",
+  supportHours: "10 AM to 8 PM, all 7 days",
+  replyWithin: "24 hours",
+  /** Full refund window for a paid program, counted from the purchase date. */
+  refundDays: 7,
+  /** Most live classes a child can have attended and still get a full refund. */
+  refundMaxClasses: 2,
+  refundProcessingDays: "5–7 working days",
+} as const;
+
 export type NavItem = { label: string; href: string };
 
 /** Footer & nav items that open the in-app book-demo flow instead of navigating. */
@@ -103,8 +115,9 @@ export const footerNav: { title: string; links: FooterOrActionLink[] }[] = [
   {
     title: "Legal",
     links: [
-      { label: "Terms", href: "/policies/terms" },
-      { label: "Privacy", href: "/policies/privacy" },
+      { label: "Terms of use", href: "/policies/terms" },
+      { label: "Privacy policy", href: "/policies/privacy" },
+      { label: "Refund policy", href: "/policies/refund" },
       { label: "Delete account", href: "/delete-account" },
     ],
   },
