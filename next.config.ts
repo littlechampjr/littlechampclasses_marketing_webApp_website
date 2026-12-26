@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
         destination: "/?bookDemo=1",
         permanent: true,
       },
+      // Teachers have their own panel now; the old studio on the main site sends them there (live site only).
+      ...(process.env.VERCEL_ENV === "production"
+        ? [
+            { source: "/teach", destination: "https://teacher.littlechampjunior.com/", permanent: false },
+            { source: "/teach/doubts", destination: "https://teacher.littlechampjunior.com/doubts", permanent: false },
+            { source: "/teach/:id", destination: "https://teacher.littlechampjunior.com/live/:id", permanent: false },
+          ]
+        : []),
     ];
   },
   turbopack: {
